@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /3d-lab/
 
 Sitemap: https://ariop.co.uk/sitemap.xml

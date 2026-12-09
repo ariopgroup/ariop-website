@@ -3,3 +3,5 @@ screenshots/
 .playwright-cli/
 .taste-skill/
 test-results/
+3d-lab/dist/
+3d-lab/public/draco/

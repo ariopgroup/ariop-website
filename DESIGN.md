@@ -191,6 +191,20 @@ Small radii for controls (buttons 6px, tags 4px), larger soft radii for containe
 
 Motion is minimal: colour changes on hover, underlines on links, smooth scrolling for in-page anchors. There are no scroll-triggered animations, parallax, carousels or auto-playing media, and none should be added without Bea's approval. Every interactive element keeps the visible Coral focus ring.
 
+### 3D, shaders and motion (toolkit ready, not yet on the live site)
+
+A 3D and motion toolkit is set up in `3d-lab/` (see `3d-lab/README.md`). It does not change the live
+site. When Bea approves an effect for a page, these rules apply:
+
+- Colours only from the tokens above: Indigo and its dark shade carry the scene, Coral is a small accent,
+  Night or warm white behind. No violet, purple or rainbow gradients.
+- Logo treatments (Paper Liquid Logo, liquid glass) take the official SVG file as their input. The plain
+  logo stays in the header and footer, and the logo is never modelled, traced or redrawn.
+- One showpiece per page at most, usually in a hero; the rest of the page stays calm and flat.
+- Text never sits on a moving background without AA contrast; content is real HTML, not only canvas.
+- Every effect has a still state for `prefers-reduced-motion` and a static fallback if WebGL fails.
+- Everything is self-hosted (no third-party requests); `npm run 3d:check` enforces it.
+
 ## Voice & Content Strategy
 
 - Plain British English, short sentences, confident but modest. Headline: "Turning ideas into lasting value."
@@ -212,7 +226,7 @@ Motion is minimal: colour changes on hover, underlines on links, smooth scrollin
 
 - Reuse the tokens above and the classes in `styles.css`.
 - Keep text contrast at WCAG AA or better (use #C24127, not #FF6A4D, for coral text on light backgrounds).
-- Keep pages fast and dependency-free: static HTML from `tools/build_site.py`, one stylesheet, one small script.
+- Keep pages fast: static HTML from `tools/build_site.py`, one stylesheet, one small script. Approved 3D effects are the only exception, loaded per page from `assets/3d/`.
 - Check changes with screenshots at desktop and phone widths (`npm run screenshots`).
 
 **Don't**

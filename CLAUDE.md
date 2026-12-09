@@ -25,6 +25,20 @@ The taste skill has its own house rules. On this site, `DESIGN.md` and these rul
 - No stock or stand-in photographs, no invented facts, and no new animations or effects without Bea's approval.
 - Do not run its deal/start scripts to pick new palettes, fonts or heroes for existing pages.
 
+## 3D and motion toolkit (`3d-lab/`)
+
+Three.js, React Three Fiber, Drei, GSAP, Motion (Framer Motion), Spline, Blender exports, liquid glass,
+ShaderGradient and Paper's Liquid Logo are installed and pinned, with one working example each in
+`3d-lab/src/components/`. Read `3d-lab/README.md` before using any of them.
+
+- The lab is a sandbox. The live pages do not load it. Do not add 3D, shaders or new motion to the live
+  site until Bea approves that specific design; then follow "Taking an effect to the live site" in the README.
+- Run `npm run 3d:check` after every 3D change. It fails on any third-party request, because the privacy
+  notice promises none (no Drei environment presets, no hosted Spline URLs, no CDN decoders).
+- Colours from `3d-lab/src/brand.js` only. Logo effects (Liquid Logo, glass) must load the official SVG
+  file; never model, trace or redraw the logo.
+- Every effect needs a reduced-motion still version.
+
 ## Never
 
 - Redraw, recolour or replace the logos in `assets/`. Never use any `ariop-logo-standard*` file.
