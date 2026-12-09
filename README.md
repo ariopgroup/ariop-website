@@ -8,3 +8,4 @@ Website of Ariop Group Limited, served by GitHub Pages from `main`.
 - Fonts in `fonts/` are self-hosted (SIL Open Font License).
 - Design rules: `DESIGN.md`. Notes for Claude: `CLAUDE.md`. Claude skills: `.claude/skills/`.
 - Screenshots of every page (desktop and phone): `npm install`, then `npm run screenshots` (this folder) or `npm run screenshots:live` (ariop.co.uk). Pictures land in `screenshots/`.
+- 3D and motion sandbox (Three.js, React Three Fiber, Drei, GSAP, Motion, Spline, Blender models, liquid glass, ShaderGradient, Paper Liquid Logo): `3d-lab/`, see `3d-lab/README.md`. Not used by the live pages.

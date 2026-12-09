@@ -1,18 +1,39 @@
 {
   "name": "ariop-website",
   "private": true,
-  "description": "Tools for checking ariop.co.uk. The site itself is plain HTML and needs none of this to run.",
+  "description": "Tools for building and checking ariop.co.uk: page builder, Glow effects bundle (fx/ -> assets/fx/) and the 3D lab.",
   "type": "module",
   "scripts": {
     "build": "python3 tools/build_site.py",
     "screenshots": "node tools/screenshots.mjs",
-    "screenshots:live": "node tools/screenshots.mjs --live"
+    "screenshots:live": "node tools/screenshots.mjs --live",
+    "3d:dev": "node tools/copy-draco.mjs && vite --config 3d-lab/vite.config.js",
+    "3d:build": "node tools/copy-draco.mjs && vite build --config 3d-lab/vite.config.js",
+    "3d:check": "npm run 3d:build && node tools/check-3d-lab.mjs",
+    "fx:build": "vite build --config fx/vite.config.js"
   },
   "devDependencies": {
     "@playwright/cli": "0.1.25",
-    "playwright": "1.65.2"
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright": "1.65.2",
+    "vite": "8.4.2"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@paper-design/shaders-react": "0.0.84",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@shadergradient/react": "2.4.20",
+    "@splinetool/react-spline": "4.2.0",
+    "@splinetool/runtime": "2.0.235",
+    "gsap": "3.15.1",
+    "liquid-glass-react": "1.1.1",
+    "motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.186.0"
   }
 }

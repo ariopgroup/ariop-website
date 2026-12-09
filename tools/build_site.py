@@ -164,7 +164,7 @@ def header(current):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo.svg" alt="" width="102" height="34"><span class="logo-group" aria-hidden="true">Group</span></a>
+    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo-white.svg" alt="" width="102" height="34"><span class="logo-group" aria-hidden="true">Group</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <ul class="nav" id="site-nav">
       <li><a href="/"{cur("home")}>Home</a></li>
@@ -180,6 +180,28 @@ def header(current):
     </ul>
   </div>
 </header>'''
+
+
+# Division pictures (AI illustrations made in Higgsfield, 9 Dec 2026) and the 3D object drawn beside each.
+PICTURES = {
+    "data-ai": ("An AI robot surrounded by glowing numbers", "bars"),
+    "labs": ("Floating software screens: a dashboard, an automation flow, a task list and an assistant chat", "knot"),
+    "digital": ("Planners, trackers and a tablet planner app", "sheets"),
+    "studios": ("A duckling, a frog and a bear cub walking through a meadow at sunset", "play"),
+    "store": ("Bamboo storage boxes, a desk organiser, a plant pot and a fabric basket", "parcel"),
+}
+
+
+def media(d, caption=False):
+    alt, obj = PICTURES[d["slug"]]
+    cap = '<figcaption>Illustration made with AI.</figcaption>' if caption else ""
+    return (f'<figure class="media"><img class="pic" src="/assets/img/{d["slug"]}.jpg" alt="Illustration: {escape(alt)}" '
+            f'width="800" height="603" loading="lazy" decoding="async">'
+            f'<div class="badge" data-fx="obj" data-obj="{obj}" aria-hidden="true"></div>{cap}</figure>')
+
+
+def dark_logo(d):
+    return d["logo"].replace(".svg", "-on-dark.svg")
 
 
 # Width of an official division logo at a given height, from its SVG viewBox (avoids layout shift).
@@ -226,11 +248,22 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="/site.js" defer></script>'''
+<script src="/site.js" defer></script>
+<script type="module" src="/assets/fx/ariop-fx.js"></script>'''
 
 
 def page(path, title, description, current, body, og_title=None, raw_title=False):
     url = SITE + path
+    # Every page opens with a hero over the moving Glow background (a CSS gradient until the effects load).
+    start = '  <div class="wrap">\n'
+    if body.startswith(start):
+        zone = '<div class="hero-zone">\n  <div class="fx-bg" data-fx="gradient" aria-hidden="true"></div>\n'
+        hero_end = body.index('\n    </div>', len(start)) + len('\n    </div>')
+        if body.startswith('\n  </div>', hero_end):  # the hero is the only thing in its wrap
+            end = hero_end + len('\n  </div>')
+            body = zone + body[:end] + '\n</div>' + body[end:]
+        else:  # more content shares the wrap (privacy page): close it after the hero and reopen
+            body = zone + body[:hero_end] + '\n  </div>\n</div>\n  <div class="wrap">' + body[hero_end:]
     full_title = title if (raw_title or title.startswith("Ariop Group")) else f"{title} · Ariop Group"
     html = f'''<!doctype html>
 <html lang="en-GB">
@@ -249,8 +282,8 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#23277A">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05061A">
+<meta name="color-scheme" content="dark">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
@@ -288,9 +321,11 @@ def callout(title, text, primary, secondary=None):
 # ---------------------------------------------------------------- Home
 def build_home():
     rows = "\n".join(f'''        <li class="row">
-          <span class="n" aria-hidden="true">0{i}</span>
-          <img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30">
-          <p><b>{escape(d["line"])}</b>{escape(d["summary"])}</p>
+          {media(d)}
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">0{i}</span><img src="/assets/{dark_logo(d)}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30"></div>
+            <p><b>{escape(d["line"])}</b>{escape(d["summary"])}</p>
+          </div>
           <a class="link" href="/{d["slug"]}/">Explore division →</a>
         </li>''' for i, d in enumerate(DIVISIONS, 1))
     body = f'''  <div class="wrap">
@@ -298,11 +333,10 @@ def build_home():
       <div>
         <p class="eyebrow">Build. Innovate. Create. Scale.</p>
         <h1>Turning ideas into <em>lasting value.</em></h1>
-      </div>
-      <div>
-        <p class="lead">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
+        <p class="lead" style="margin-top:24px">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
         <div class="btns"><a class="btn" href="#businesses">Explore our businesses</a><a class="btn ghost" href="/about/">About Ariop</a></div>
       </div>
+      <div class="hero-art" data-fx="ascent" aria-hidden="true"><img class="flat-a" src="/assets/ariop-icon.svg" alt="" width="280" height="280"></div>
     </div>
   </div>
 
@@ -325,6 +359,7 @@ def build_home():
       <ol class="divs">
 {rows}
       </ol>
+      <p class="ai-note">Division pictures are illustrations made with AI.</p>
     </div>
   </section>
 
@@ -333,12 +368,13 @@ def build_home():
       <div>
         <div class="kicker"><span class="num">02</span><span class="eyebrow">About the group</span></div>
         <h2 id="group-title">Independent businesses. <em>Connected by purpose.</em></h2>
-        <div class="stats" style="margin-top:44px">
-          <div class="stat"><b>5</b><span>Specialist divisions</span></div>
-          <div class="stat"><b>3</b><span>Target markets</span></div>
-        </div>
+        <div class="metal" data-fx="metal" aria-hidden="true"></div>
       </div>
       <div class="prose">
+        <div class="stats" style="margin-bottom:40px">
+          <div class="stat"><b data-count="5">5</b><span>Specialist divisions</span></div>
+          <div class="stat"><b data-count="3">3</b><span>Target markets</span></div>
+        </div>
         <p>Ariop Group (pronounced AR-ee-op) is a diversified, technology-led holding and operating group registered in England and Wales.</p>
         <p>Our divisions are built to strengthen each other. Problems we solve for Data &amp; AI clients become Digital templates and Labs software. Characters from Studios become books, printables and products. Every division shares the same brand, technology and standards, so ideas and customers move easily between them.</p>
         <p><a class="link" href="/about/">Our mission, vision and values →</a></p>
@@ -489,17 +525,20 @@ def build_division(d):
     body = f'''  <div class="wrap">
     <div class="div-hero">
       <div>
-        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
+        <img class="brandmark" src="/assets/{dark_logo(d)}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
         <h1>{d["h1"]}</h1>
         <p class="lead" style="margin-top:22px">{escape(d["lead"])}</p>
         <div class="btns"><a class="btn" href="{cta_href}">{escape(d["cta"][0])}</a><a class="btn ghost" href="{d["cta2"][1]}">{escape(d["cta2"][0])}</a></div>
         <span class="status">{escape(d["launch"])}</span>
       </div>
-      <div class="panel">
-        <h2>{escape(d["panel_title"])}</h2>
-        <ul>
+      <div class="hero-side">
+        {media(d, caption=True)}
+        <div class="panel">
+          <h2>{escape(d["panel_title"])}</h2>
+          <ul>
 {panel}
-        </ul>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -579,12 +618,14 @@ def build_data_ai(d):
     body = f"""  <div class="wrap">
     <div class="div-hero">
       <div>
-        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
+        <img class="brandmark" src="/assets/{dark_logo(d)}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
         <h1>Data and AI services for <em>charities and growing companies.</em></h1>
         <p class="lead" style="margin-top:22px">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
         <div class="btns"><a class="btn" href="{call}">Book a free 20-minute call</a><a class="btn ghost" href="#services">What we do</a></div>
         <span class="status">{escape(d["launch"])}</span>
       </div>
+      <div class="hero-side">
+      {media(d, caption=True)}
       <div class="panel">
         <h2>Who we work with</h2>
         <p style="margin:0 0 18px;color:var(--ink)">Charities and companies in the UK, US and Canada that have outgrown spreadsheets but don’t need a full-time data team.</p>
@@ -592,6 +633,7 @@ def build_data_ai(d):
           <li><b>Fixed scope, fixed price</b><span>Agreed in writing before we start</span></li>
           <li><b>Remote</b><span>Working hours that suit the UK, US and Canada</span></li>
         </ul>
+      </div>
       </div>
     </div>
   </div>

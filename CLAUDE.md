@@ -4,7 +4,7 @@ Static website of Ariop Group Limited, published by GitHub Pages from `main`.
 
 ## Before any design or front-end change
 
-1. Read `DESIGN.md`. It describes the live brand ("Clean Corporate": Indigo #23277A + Coral #FF6A4D, Fraunces + Inter, the official Ascent wordmark). It wins over any skill's defaults.
+1. Read `DESIGN.md`. It describes the brand ("Glow", approved 9 Dec 2026: near-black indigo background with electric blue and violet light, Indigo #23277A + Coral #FF6A4D as brand colours, Fraunces + Inter, the official Ascent wordmark). It wins over any skill's defaults.
 2. Edit content in `tools/build_site.py`, run `python3 tools/build_site.py`, and commit the regenerated HTML. Shared styles are in `styles.css`.
 3. Check the result with `npm run screenshots` (pages served from this folder) and look at the desktop (1440) and phone (390) pictures in `screenshots/local/`. `npm run screenshots:live` captures https://ariop.co.uk instead.
 
@@ -20,10 +20,24 @@ Static website of Ariop Group Limited, published by GitHub Pages from `main`.
 
 The taste skill has its own house rules. On this site, `DESIGN.md` and these rules win:
 
-- Keep the existing palette (Indigo is the brand colour; it is not "violet") and the self-hosted Fraunces + Inter fonts. Never load Google Fonts or other third-party files: the privacy notice promises no third-party requests.
+- Keep the DESIGN.md palette (Indigo and Coral are the brand colours; blue and violet are only for glows) and the self-hosted Fraunces + Inter fonts. Never load Google Fonts or other third-party files: the privacy notice promises no third-party requests.
 - Keep the company number, registered office and Privacy links. UK company law requires them on the website.
 - No stock or stand-in photographs, no invented facts, and no new animations or effects without Bea's approval.
 - Do not run its deal/start scripts to pick new palettes, fonts or heroes for existing pages.
+
+## 3D and motion toolkit (`3d-lab/`)
+
+Three.js, React Three Fiber, Drei, GSAP, Motion (Framer Motion), Spline, Blender exports, liquid glass,
+ShaderGradient and Paper's Liquid Logo are installed and pinned, with one working example each in
+`3d-lab/src/components/`. Read `3d-lab/README.md` before using any of them.
+
+- The lab is a sandbox; the live pages do not load it. The approved live effects are in `fx/` (built into
+  `assets/fx/` with `npm run fx:build`, and the built files are committed). New effects need Bea's approval.
+- Run `npm run 3d:check` after every lab change, and `npm run screenshots` after every `fx/` change. `3d:check` fails on any third-party request, because the privacy
+  notice promises none (no Drei environment presets, no hosted Spline URLs, no CDN decoders).
+- Colours from DESIGN.md only. Logo effects (Liquid Logo, glass) must load the official SVG
+  file; never model, trace or redraw the logo.
+- Every effect needs a reduced-motion still version.
 
 ## Never
 
