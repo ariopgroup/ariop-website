@@ -1,7 +1,7 @@
 {
   "name": "ariop-website",
   "private": true,
-  "description": "Tools for checking ariop.co.uk, plus the 3D lab in 3d-lab/. The live site is plain HTML and needs none of this to run.",
+  "description": "Tools for building and checking ariop.co.uk: page builder, Glow effects bundle (fx/ -> assets/fx/) and the 3D lab.",
   "type": "module",
   "scripts": {
     "build": "python3 tools/build_site.py",
@@ -9,7 +9,8 @@
     "screenshots:live": "node tools/screenshots.mjs --live",
     "3d:dev": "node tools/copy-draco.mjs && vite --config 3d-lab/vite.config.js",
     "3d:build": "node tools/copy-draco.mjs && vite build --config 3d-lab/vite.config.js",
-    "3d:check": "npm run 3d:build && node tools/check-3d-lab.mjs"
+    "3d:check": "npm run 3d:build && node tools/check-3d-lab.mjs",
+    "fx:build": "vite build --config fx/vite.config.js"
   },
   "devDependencies": {
     "@playwright/cli": "0.1.25",

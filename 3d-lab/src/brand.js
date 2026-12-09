@@ -13,6 +13,11 @@ export const brand = {
   line: '#E4E2DC',
   peach: '#FFF1EC',
   tagSurface: '#ECEDF8',
+  // Glow look (9 Dec 2026): page background and light-only colours
+  glowBackground: '#05061A',
+  glowBlue: '#4D8DFF',
+  glowViolet: '#9B5CFF',
+  glowCyan: '#5FE3FF',
 };
 
 // Official logo files. Import them, never redraw or recolour them.

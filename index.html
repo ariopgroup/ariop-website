@@ -15,8 +15,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#23277A">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05061A">
+<meta name="color-scheme" content="dark">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo.svg" alt="" width="102" height="34"><span class="logo-group" aria-hidden="true">Group</span></a>
+    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo-white.svg" alt="" width="102" height="34"><span class="logo-group" aria-hidden="true">Group</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <ul class="nav" id="site-nav">
       <li><a href="/" aria-current="page">Home</a></li>
@@ -47,18 +47,20 @@
 </header>
 
 <main id="main">
+<div class="hero-zone">
+  <div class="fx-bg" data-fx="gradient" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero">
       <div>
         <p class="eyebrow">Build. Innovate. Create. Scale.</p>
         <h1>Turning ideas into <em>lasting value.</em></h1>
-      </div>
-      <div>
-        <p class="lead">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
+        <p class="lead" style="margin-top:24px">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
         <div class="btns"><a class="btn" href="#businesses">Explore our businesses</a><a class="btn ghost" href="/about/">About Ariop</a></div>
       </div>
+      <div class="hero-art" data-fx="ascent" aria-hidden="true"><img class="flat-a" src="/assets/ariop-icon.svg" alt="" width="280" height="280"></div>
     </div>
   </div>
+</div>
 
   <div class="band" aria-label="What we do">
     <ul class="wrap">
@@ -78,36 +80,47 @@
       </div>
       <ol class="divs">
         <li class="row">
-          <span class="n" aria-hidden="true">01</span>
-          <img src="/assets/ariop-data-ai.svg" alt="Ariop Data &amp; AI" width="233" height="30">
-          <p><b>Intelligence that drives decisions.</b>Power BI dashboards, data engineering, data quality and AI for charities and growing companies.</p>
+          <figure class="media"><img class="pic" src="/assets/img/data-ai.jpg" alt="Illustration: An AI robot surrounded by glowing numbers" width="800" height="603" loading="lazy" decoding="async"><div class="badge" data-fx="obj" data-obj="bars" aria-hidden="true"></div></figure>
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">01</span><img src="/assets/ariop-data-ai-on-dark.svg" alt="Ariop Data &amp; AI" width="233" height="30"></div>
+            <p><b>Intelligence that drives decisions.</b>Power BI dashboards, data engineering, data quality and AI for charities and growing companies.</p>
+          </div>
           <a class="link" href="/data-ai/">Explore division →</a>
         </li>
         <li class="row">
-          <span class="n" aria-hidden="true">02</span>
-          <img src="/assets/ariop-labs.svg" alt="Ariop Labs" width="169" height="30">
-          <p><b>Technology that solves problems.</b>SaaS products, AI-powered tools and workflow automation that save people time.</p>
+          <figure class="media"><img class="pic" src="/assets/img/labs.jpg" alt="Illustration: Floating software screens: a dashboard, an automation flow, a task list and an assistant chat" width="800" height="603" loading="lazy" decoding="async"><div class="badge" data-fx="obj" data-obj="knot" aria-hidden="true"></div></figure>
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">02</span><img src="/assets/ariop-labs-on-dark.svg" alt="Ariop Labs" width="169" height="30"></div>
+            <p><b>Technology that solves problems.</b>SaaS products, AI-powered tools and workflow automation that save people time.</p>
+          </div>
           <a class="link" href="/labs/">Explore division →</a>
         </li>
         <li class="row">
-          <span class="n" aria-hidden="true">03</span>
-          <img src="/assets/ariop-digital.svg" alt="Ariop Digital" width="206" height="30">
-          <p><b>Products for everyday life.</b>Templates, planners, printables and digital downloads for work, home and learning.</p>
+          <figure class="media"><img class="pic" src="/assets/img/digital.jpg" alt="Illustration: Planners, trackers and a tablet planner app" width="800" height="603" loading="lazy" decoding="async"><div class="badge" data-fx="obj" data-obj="sheets" aria-hidden="true"></div></figure>
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">03</span><img src="/assets/ariop-digital-on-dark.svg" alt="Ariop Digital" width="206" height="30"></div>
+            <p><b>Products for everyday life.</b>Templates, planners, printables and digital downloads for work, home and learning.</p>
+          </div>
           <a class="link" href="/digital/">Explore division →</a>
         </li>
         <li class="row">
-          <span class="n" aria-hidden="true">04</span>
-          <img src="/assets/ariop-studios.svg" alt="Ariop Studios" width="220" height="30">
-          <p><b>Stories that inspire.</b>Children’s animation, short dramas, books and publishing, and YouTube content.</p>
+          <figure class="media"><img class="pic" src="/assets/img/studios.jpg" alt="Illustration: A duckling, a frog and a bear cub walking through a meadow at sunset" width="800" height="603" loading="lazy" decoding="async"><div class="badge" data-fx="obj" data-obj="play" aria-hidden="true"></div></figure>
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">04</span><img src="/assets/ariop-studios-on-dark.svg" alt="Ariop Studios" width="220" height="30"></div>
+            <p><b>Stories that inspire.</b>Children’s animation, short dramas, books and publishing, and YouTube content.</p>
+          </div>
           <a class="link" href="/studios/">Explore division →</a>
         </li>
         <li class="row">
-          <span class="n" aria-hidden="true">05</span>
-          <img src="/assets/ariop-store.svg" alt="Ariop Store" width="190" height="30">
-          <p><b>Products designed for living.</b>Home organisation and lifestyle products, sold through leading online marketplaces.</p>
+          <figure class="media"><img class="pic" src="/assets/img/store.jpg" alt="Illustration: Bamboo storage boxes, a desk organiser, a plant pot and a fabric basket" width="800" height="603" loading="lazy" decoding="async"><div class="badge" data-fx="obj" data-obj="parcel" aria-hidden="true"></div></figure>
+          <div class="info">
+            <div class="name"><span class="n" aria-hidden="true">05</span><img src="/assets/ariop-store-on-dark.svg" alt="Ariop Store" width="190" height="30"></div>
+            <p><b>Products designed for living.</b>Home organisation and lifestyle products, sold through leading online marketplaces.</p>
+          </div>
           <a class="link" href="/store/">Explore division →</a>
         </li>
       </ol>
+      <p class="ai-note">Division pictures are illustrations made with AI.</p>
     </div>
   </section>
 
@@ -116,12 +129,13 @@
       <div>
         <div class="kicker"><span class="num">02</span><span class="eyebrow">About the group</span></div>
         <h2 id="group-title">Independent businesses. <em>Connected by purpose.</em></h2>
-        <div class="stats" style="margin-top:44px">
-          <div class="stat"><b>5</b><span>Specialist divisions</span></div>
-          <div class="stat"><b>3</b><span>Target markets</span></div>
-        </div>
+        <div class="metal" data-fx="metal" aria-hidden="true"></div>
       </div>
       <div class="prose">
+        <div class="stats" style="margin-bottom:40px">
+          <div class="stat"><b data-count="5">5</b><span>Specialist divisions</span></div>
+          <div class="stat"><b data-count="3">3</b><span>Target markets</span></div>
+        </div>
         <p>Ariop Group (pronounced AR-ee-op) is a diversified, technology-led holding and operating group registered in England and Wales.</p>
         <p>Our divisions are built to strengthen each other. Problems we solve for Data &amp; AI clients become Digital templates and Labs software. Characters from Studios become books, printables and products. Every division shares the same brand, technology and standards, so ideas and customers move easily between them.</p>
         <p><a class="link" href="/about/">Our mission, vision and values →</a></p>
@@ -193,5 +207,6 @@
   </div>
 </footer>
 <script src="/site.js" defer></script>
+<script type="module" src="/assets/fx/ariop-fx.js"></script>
 </body>
 </html>
