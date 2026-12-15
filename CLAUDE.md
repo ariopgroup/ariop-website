@@ -15,6 +15,10 @@ Static website of Ariop Group Limited, published by GitHub Pages from `main`.
 | `web-design-guidelines` (Vercel Web Interface Guidelines) | Reviewing pages for accessibility, forms, focus, typography and performance issues. Safe to run on the existing site at any time. |
 | `playwright-cli` (Microsoft Playwright CLI) | Opening pages in a real browser, clicking through them, taking screenshots. |
 | `design-taste-frontend` (Taste Skill 2.5.1) | Building **new** pages or product sites from scratch (for example a Labs product page). Not for restyling the current site. |
+| `ponytail` (+ `ponytail-review`, `ponytail-audit`, `ponytail-debt`) | Keeping code changes as small and simple as possible; reviewing a change or the whole repository. |
+| `unslop` | Making website copy, captions and documents read less like AI writing. Never let it change facts, prices, legal text or the company details. |
+| `caveman` | Very short replies, only when Bea asks for "caveman mode". Default replies to Bea stay in plain, full English. |
+| `claude-automation-recommender` (Anthropic's Claude Code Setup) | Suggesting Claude Code hooks, skills or tools for this repository. Read-only. |
 
 ### Rules that override the taste skill on this repository
 
