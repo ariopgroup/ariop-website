@@ -164,8 +164,16 @@ def header(current):
         for d in DIVISIONS)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo-white.svg" alt="" width="102" height="34"><span class="logo-group" aria-hidden="true">Group</span></a>
+  <div class="utility">
+    <div class="wrap">
+      <a href="/about/">Company</a>
+      <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
+      <a href="/contact/">Contact us</a>
+    </div>
+  </div>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo.svg" alt="" width="96" height="32"><span class="logo-group" aria-hidden="true">Group</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <ul class="nav" id="site-nav">
       <li><a href="/"{cur("home")}>Home</a></li>
@@ -202,7 +210,8 @@ def media(d, caption=False):
 
 
 def dark_logo(d):
-    return d["logo"].replace(".svg", "-on-dark.svg")
+    # The light look uses the plain official division logos (the -on-dark files are for dark backgrounds).
+    return d["logo"]
 
 
 # Width of an official division logo at a given height, from its SVG viewBox (avoids layout shift).
@@ -216,6 +225,7 @@ def logo_w(d, h):
 
 def footer():
     divs = "\n".join(f'          <li><a href="/{d["slug"]}/">{escape(d["name"])}</a></li>' for d in DIVISIONS)
+    mails = "\n".join(f'          <li><a href="mailto:{d["email"]}">{d["email"]}</a></li>' for d in DIVISIONS)
     return f'''<footer>
   <div class="wrap">
     <div class="cols">
@@ -223,7 +233,7 @@ def footer():
         <div class="logo footer-logo"><img src="/assets/ariop-logo-white.svg" alt="Ariop Group" width="84" height="28"><span class="logo-group" aria-hidden="true">Group</span></div>
         <p><strong>Ariop Group Limited</strong></p>
         <p>Build. Innovate. Create. Scale.</p>
-        <p style="margin-top:14px">Registered in England and Wales. Company number 17598005.</p>
+        <p class="legal-line">Registered in England and Wales. Company number 17598005.</p>
         <p>Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom.</p>
       </div>
       <div>
@@ -235,17 +245,24 @@ def footer():
       <div>
         <h2>Company</h2>
         <ul>
+          <li><a href="/">Home</a></li>
           <li><a href="/about/">About us</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a></li>
           <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
           <li><a href="/privacy/">Privacy notice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a></li>
+{mails}
         </ul>
       </div>
     </div>
     <div class="base">
       <p>&copy; <span id="yr">2026</span> Ariop Group Limited. All rights reserved.</p>
-      <p>Divisions launch in December 2026.</p>
+      <p><a href="/privacy/">Privacy notice</a></p>
     </div>
   </div>
 </footer>
@@ -258,7 +275,7 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
     # Every page opens with a hero over the moving Glow background (a CSS gradient until the effects load).
     start = '  <div class="wrap">\n'
     if body.startswith(start):
-        zone = '<div class="hero-zone">\n  <div class="fx-bg" data-fx="gradient" aria-hidden="true"></div>\n'
+        zone = '<div class="hero-zone">\n  <div class="fx-bg" aria-hidden="true"></div>\n'
         hero_end = body.index('\n    </div>', len(start)) + len('\n    </div>')
         if body.startswith('\n  </div>', hero_end):  # the hero is the only thing in its wrap
             end = hero_end + len('\n  </div>')
@@ -283,9 +300,8 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#05061A">
-<meta name="color-scheme" content="dark">
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -321,95 +337,147 @@ def callout(title, text, primary, secondary=None):
 
 # ---------------------------------------------------------------- Home
 def build_home():
-    rows = "\n".join(f'''        <li class="row">
-          {media(d)}
-          <div class="info">
-            <div class="name"><span class="n" aria-hidden="true">0{i}</span><img src="/assets/{dark_logo(d)}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30"></div>
-            <p><b>{escape(d["line"])}</b>{escape(d["summary"])}</p>
-          </div>
-          <a class="link" href="/{d["slug"]}/">Explore division →</a>
-        </li>''' for i, d in enumerate(DIVISIONS, 1))
+    strip = "\n".join(f'        <li><a href="/{d["slug"]}/"><img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30"></a></li>'
+                      for d in DIVISIONS)
+    launches = "\n".join(f'          <li>{escape(d["name"])}<span>{escape(d["launch"].replace("First product launching", "Launching").replace("Launching ", "").replace(" 2026", ""))}</span></li>'
+                         for d in DIVISIONS)
+    features = "\n".join(f'''      <div class="feature{" flip" if i % 2 else ""}">
+        {media(d)}
+        <div>
+          <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 32)}" height="32">
+          <h3>{escape(d["line"])}</h3>
+          <p>{escape(d["summary"])}</p>
+          <div class="btns"><a class="btn" href="/{d["slug"]}/">Explore {escape(d["short"])}</a></div>
+        </div>
+      </div>''' for i, d in enumerate(DIVISIONS))
     body = f'''  <div class="wrap">
     <div class="hero">
       <div>
         <p class="eyebrow">Build. Innovate. Create. Scale.</p>
         <h1>Turning ideas into <em>lasting value.</em></h1>
-        <p class="lead" style="margin-top:24px">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
-        <div class="btns"><a class="btn" href="#businesses">Explore our businesses</a><a class="btn ghost" href="/about/">About Ariop</a></div>
+        <p class="lead">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
+        <div class="btns"><a class="btn" href="#businesses">Explore our businesses</a><a class="btn ghost" href="/contact/">Work with us</a></div>
       </div>
-      <div class="hero-art" data-fx="ascent" aria-hidden="true"><img class="flat-a" src="/assets/ariop-icon.svg" alt="" width="280" height="280"></div>
+      <div class="hero-visual">
+        <div class="hero-art" data-fx="ascent" aria-hidden="true"><img class="flat-a" src="/assets/ariop-icon.svg" alt="" width="280" height="280"></div>
+        <div class="hero-card">
+          <div class="hc-head"><b>Ariop Group</b><span>5 divisions</span></div>
+          <ul>
+{launches}
+          </ul>
+          <div class="hc-foot">Build. Innovate. Create. Scale.</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="band" aria-label="What we do">
-    <ul class="wrap">
-      <li><b>Data &amp; AI</b><span>Intelligence and consulting</span></li>
-      <li><b>Labs</b><span>Software and innovation</span></li>
-      <li><b>Digital · Studios</b><span>Products and media</span></li>
-      <li><b>Store</b><span>Retail and ecommerce</span></li>
-    </ul>
+  <div class="logo-strip" aria-label="Our businesses">
+    <div class="wrap">
+      <p>Five businesses, one group</p>
+      <ul>
+{strip}
+      </ul>
+    </div>
   </div>
 
-  <section id="businesses" aria-labelledby="businesses-title">
-    <div class="wrap">
-      <div class="head">
-        <div><div class="kicker"><span class="num">01</span><span class="eyebrow">Our businesses</span></div>
-        <h2 id="businesses-title">Five divisions. <em>One shared vision.</em></h2></div>
-        <p>Each division is a focused brand with its own customers. Together they share one standard of quality, one set of tools and one way of working. All five launch in December 2026.</p>
+  <section aria-labelledby="proof-title">
+    <div class="wrap proof">
+      <div>
+        <h2 id="proof-title">A technology-led group, <em>built to scale.</em></h2>
+        <p>Each division is a focused brand with its own customers. Together they share one standard of quality, one set of tools and one way of working.</p>
       </div>
-      <ol class="divs">
-{rows}
-      </ol>
-      <p class="ai-note">Division pictures are illustrations made with AI.</p>
+      <div class="tiles">
+        <div class="tile"><img src="/assets/img/labs.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b data-count="5">5</b><span>Specialist divisions under one group</span></div>
+        <div class="tile"><img src="/assets/img/data-ai.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b data-count="3">3</b><span>Target markets: the UK, the US and Canada</span></div>
+        <div class="tile"><img src="/assets/img/digital.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b>2026</b><span>Founded in England and Wales</span></div>
+      </div>
     </div>
   </section>
 
   <section class="paper" aria-labelledby="group-title">
-    <div class="wrap split">
-      <div>
-        <div class="kicker"><span class="num">02</span><span class="eyebrow">About the group</span></div>
+    <div class="wrap">
+      <div class="center-head">
+        <p class="eyebrow">About the group</p>
         <h2 id="group-title">Independent businesses. <em>Connected by purpose.</em></h2>
-        <div class="metal" data-fx="metal" aria-hidden="true"></div>
-      </div>
-      <div class="prose">
-        <div class="stats" style="margin-bottom:40px">
-          <div class="stat"><b data-count="5">5</b><span>Specialist divisions</span></div>
-          <div class="stat"><b data-count="3">3</b><span>Target markets</span></div>
-        </div>
         <p>Ariop Group (pronounced AR-ee-op) is a diversified, technology-led holding and operating group registered in England and Wales.</p>
-        <p>Our divisions are built to strengthen each other. Problems we solve for Data &amp; AI clients become Digital templates and Labs software. Characters from Studios become books, printables and products. Every division shares the same brand, technology and standards, so ideas and customers move easily between them.</p>
-        <p><a class="link" href="/about/">Our mission, vision and values →</a></p>
+        <div class="btns"><a class="btn" href="/about/">About Ariop</a><a class="btn ghost" href="#businesses">Our businesses</a></div>
+      </div>
+      <div class="showcase">
+        <div class="metal" data-fx="metal" aria-hidden="true"></div>
+        <div class="prose">
+          <p>Our divisions are built to strengthen each other. Problems we solve for Data &amp; AI clients become Digital templates and Labs software. Characters from Studios become books, printables and products.</p>
+          <p>Every division shares the same brand, technology and standards, so ideas and customers move easily between them.</p>
+          <p><a class="link" href="/about/">Our mission, vision and values →</a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="markets-title">
+  <section id="businesses" aria-labelledby="businesses-title">
     <div class="wrap">
-      <div class="head">
-        <div><div class="kicker"><span class="num">03</span><span class="eyebrow">International markets</span></div>
-        <h2 id="markets-title">Built with a <em>global perspective.</em></h2></div>
+      <div class="center-head">
+        <p class="eyebrow">Our businesses</p>
+        <h2 id="businesses-title">Five divisions. <em>One shared vision.</em></h2>
+        <p>All five launch in December 2026.</p>
+      </div>
+      <div class="features">
+{features}
+      </div>
+      <p class="ai-note">Division pictures are illustrations made with AI.</p>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="markets-title">
+    <div class="wrap">
+      <div class="center-head">
+        <h2 id="markets-title">Built with a <em>global perspective.</em></h2>
         <p>We are based in the United Kingdom and build for customers in three target markets from day one, with local currencies and working hours that suit each one.</p>
       </div>
-      <div class="markets">
-        <div class="market"><span class="code">UK</span><h3>United Kingdom</h3><p>Our home market and registered base.</p></div>
-        <div class="market"><span class="code">US</span><h3>United States</h3><p>Services, software, digital products and media.</p></div>
-        <div class="market"><span class="code">CA</span><h3>Canada</h3><p>Services, software, digital products and media.</p></div>
+      <div class="grid tints">
+        <div class="card market"><span class="code">UK</span><h3>United Kingdom</h3><p>Our home market and registered base.</p></div>
+        <div class="card market"><span class="code">US</span><h3>United States</h3><p>Services, software, digital products and media.</p></div>
+        <div class="card market"><span class="code">CA</span><h3>Canada</h3><p>Services, software, digital products and media.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="paper contact-center" id="contact" aria-labelledby="contact-title">
+  <section aria-labelledby="mission-title">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Let’s build something <em>meaningful.</em></h2>
-      <p>Business enquiries, partnerships and customer support.</p>
-      <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
-      <p style="margin-top:22px;font-size:15px">Or see <a class="link" href="/contact/">all contact options</a> and follow us on <a class="link" href="{LINKEDIN}" rel="noopener">LinkedIn</a>.</p>
+      <div class="quote-card">
+        <div class="q">
+          <p class="eyebrow" id="mission-title">Our mission</p>
+          <blockquote>To create accessible, intelligent and innovative solutions that improve how people work, live, learn and connect.</blockquote>
+          <p class="who">Ariop Group Limited</p>
+          <p><a class="link" href="/about/">Read our values →</a></p>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <img src="/assets/img/studios.jpg" alt="" width="800" height="603" loading="lazy" decoding="async">
+          <img src="/assets/img/store.jpg" alt="" width="800" height="603" loading="lazy" decoding="async">
+          <img src="/assets/img/data-ai.jpg" alt="" width="800" height="603" loading="lazy" decoding="async">
+        </div>
+      </div>
     </div>
-  </section>'''
+  </section>
+
+{cta_band()}'''
     page("/", "Ariop Group Limited · Turning ideas into lasting value",
          "Ariop Group is a technology-led group of five divisions: Data & AI, Labs, Digital, Studios and Store, building for the UK, US and Canada.",
          "home", body, og_title="Ariop Group · Turning ideas into lasting value")
+
+
+def cta_band():
+    return f'''  <div class="cta-band" id="contact">
+    <div class="wrap">
+      <div class="inner">
+        <div class="float date" aria-hidden="true"><i>Group launch</i><b>19th</b><span>December 2026</span></div>
+        <div class="float icon" aria-hidden="true"><img src="/assets/ariop-icon.svg" alt="" width="76" height="76"></div>
+        <p class="eyebrow">Business enquiries, partnerships and customer support</p>
+        <h2>Let’s build something <em>meaningful.</em></h2>
+        <p>Email the team and we will reply as soon as we can.</p>
+        <div class="btns"><a class="btn" href="mailto:hello@ariop.co.uk">Email hello@ariop.co.uk</a><a class="btn ghost" href="/contact/">All contact options</a></div>
+      </div>
+    </div>
+  </div>'''
 
 
 # ---------------------------------------------------------------- About
@@ -440,7 +508,7 @@ def build_about():
       <div class="head"><h2 id="purpose-title">Our <em>purpose</em></h2><p>What we are here to do, and where we are heading.</p></div>
       <div class="grid two">
         <div class="card"><span class="tag">Mission</span><h3>Why we exist</h3><p>To create accessible, intelligent and innovative solutions that improve how people work, live, learn and connect.</p></div>
-        <div class="card accent"><span class="tag" style="background:#fff">Vision</span><h3>Where we are going</h3><p>To become a globally recognised multi-sector group that turns ideas into valuable businesses through technology, creativity and entrepreneurship.</p></div>
+        <div class="card accent"><span class="tag">Vision</span><h3>Where we are going</h3><p>To become a globally recognised multi-sector group that turns ideas into valuable businesses through technology, creativity and entrepreneurship.</p></div>
       </div>
     </div>
   </section>
@@ -574,7 +642,7 @@ def build_division(d):
         <h2 id="group-title">Part of <em>Ariop Group</em></h2>
         <p>{escape(d["name"])} is one of five divisions of Ariop Group Limited, sharing one brand, one set of tools and one standard of quality.</p>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="grid tints" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 {other_rows}
       </div>
     </div>
@@ -692,7 +760,7 @@ def build_data_ai(d):
         <h2 id="group-title">Part of <em>Ariop Group</em></h2>
         <p>Ariop Data &amp; AI is one of five divisions of Ariop Group Limited, sharing one brand, one set of tools and one standard of quality.</p>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="grid tints" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 {other_rows}
       </div>
     </div>
