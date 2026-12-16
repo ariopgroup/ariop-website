@@ -37,7 +37,7 @@ document.body.appendChild(btn);
 
 // ---------- scroll reveals (only when motion is on; content is visible without them)
 let ctx = null;
-const REVEAL = 'main section .head, main .row, main .card, main .market, main .value, main .steps li, main .callout, main .emails div, main .stat, main .prose, main .legal > h2';
+const REVEAL = 'main section .head, main .row, main .card, main .market, main .value, main .steps li, main .callout, main .emails div, main .stat, main .prose, main .legal > h2, main .feature, main .tile, main .center-head, main .showcase, main .quote-card';
 function startMotion() {
   ctx = gsap.context(() => {
     gsap.utils.toArray(REVEAL).forEach((el) => {
