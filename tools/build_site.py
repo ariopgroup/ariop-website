@@ -204,8 +204,9 @@ def products_section():
 '''
 
 
-def studios_band():
-    # Real 3D characters from Ariop Studios on every page (home: under the logo strip; other pages: above the footer).
+def studios_band(current="home"):
+    # Real 3D characters from Ariop Studios on every page: right under the hero (home: under the logo strip,
+    # privacy: above the footer), each page with its own scene.
     return f'''  <section class="studio-band" aria-labelledby="band-title">
     <div class="wrap">
       <div>
@@ -214,7 +215,7 @@ def studios_band():
         <p>Pip, Fizz and Bobo star in Puddle Meadow, our animated series for under-7s. Every character and story is original and owned by Ariop.</p>
         <div class="btns"><a class="btn" href="/studios/">Meet Puddle Meadow</a></div>
       </div>
-      <figure class="media">{clip("dance")}<figcaption>Puddle Meadow by Ariop Studios. Animation made with AI.</figcaption></figure>
+      <figure class="media">{clip(BAND_CLIP[current])}<figcaption>Puddle Meadow by Ariop Studios. Animation made with AI.</figcaption></figure>
     </div>
   </section>
 '''
@@ -302,7 +303,18 @@ CLIPS = {
     "pip-puddle": "Pip standing in a rippling puddle",
     "bobo": "Bobo the bunny sitting by the puddles with one blue booty",
     "dance": "Pip, Bobo and Fizz dancing in the meadow under an umbrella",
+    "rainbow": "Pip, Bobo and Fizz under a rainbow after the rain",
+    "search": "Bobo, Pip and Fizz searching the meadow, peeking behind a flower",
+    "idea": "Fizz the frog hopping in with an umbrella and a clever idea",
+    "ladybird": "Bobo the bunny sitting by the pond with Dot the ladybird",
+    "booty-boat": "Dot the ladybird sailing across the pond in Bobo's blue booty",
+    "together": "Pip, Bobo, Fizz and the five little ducklings together",
+    "meadow": "Puddle Meadow after the rain: the nest, the stepping stones and a rainbow",
 }
+
+# Each page gets its own scene in the "From Ariop Studios" band.
+BAND_CLIP = {"home": "dance", "about": "rainbow", "data-ai": "search", "labs": "idea", "digital": "ladybird",
+             "store": "booty-boat", "contact": "together", "privacy": "meadow"}
 
 
 def clip(name, cls="pic"):
@@ -391,9 +403,11 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
         hero_end = body.index('\n    </div>', len(start)) + len('\n    </div>')
         if body.startswith('\n  </div>', hero_end):  # the hero is the only thing in its wrap
             end = hero_end + len('\n  </div>')
-            body = zone + body[:end] + '\n</div>' + body[end:]
+            body = zone + body[:end] + '\n</div>\n<!--band-->' + body[end:]
         else:  # more content shares the wrap (privacy page): close it after the hero and reopen
             body = zone + body[:hero_end] + '\n  </div>\n</div>\n  <div class="wrap">' + body[hero_end:]
+    band = studios_band(current) if current in BAND_CLIP and current != "home" else ""
+    body = body.replace("<!--band-->", band) if "<!--band-->" in body else body + "\n" + band
     full_title = title if (raw_title or title.startswith("Ariop Group")) else f"{title} · Ariop Group"
     html = f'''<!doctype html>
 <html lang="en-GB">
@@ -422,7 +436,7 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
 
 <main id="main">
 {body}
-{studios_band() if current not in ("home", "studios") and path != "/404.html" else ""}</main>
+</main>
 
 {footer()}
 </body>
@@ -874,6 +888,7 @@ def build_data_ai(d):
   </div>
   <p class="ai-cap">Background: illustration made with AI.</p>
 </div>
+<!--band-->
 
   <section class="dai-band" aria-labelledby="stack-title">
     <div class="wrap">
