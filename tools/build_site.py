@@ -651,7 +651,20 @@ def build_division(d):
          og_title=f'{d["name"]} · {d["line"]}')
 
 
-# ---------------------------------------------------------------- Data & AI (Bea’s own copy, 29 Nov 2026)
+# ---------------------------------------------------------------- Data & AI (Bea’s own copy, 29 Nov 2026; layout after stratumdatasolution.com, 18 Dec 2026)
+ICONS = {
+    "sheet": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    "clock": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+    "shield": '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    "compass": '<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 5-4 1 2-5z"/>',
+}
+
+
+def icon(name):
+    return (f'<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
+
+
 def build_data_ai(d):
     call = mailto(d["email"], "Free 20-minute call")
     services = [
@@ -661,11 +674,11 @@ def build_data_ai(d):
         ("Data quality and governance", "Clean, de-duplicated data with rules that keep it that way, and UK GDPR in mind."),
         ("Strategy and training", "A clear data roadmap, and live training so your team can carry on without us."),
     ]
-    starts = [
-        ("Data Health Check", "from £900 / $1,400 / C$1,800"),
-        ("Power BI Dashboard", "from £1,350 / $2,100 / C$2,700"),
-        ("Automated Reporting", "from £2,200 / $3,200 / C$4,000"),
-        ("Data Clinic", "£95 / $150 / C$195", "One hour on one data question."),
+    pains = [
+        ("sheet", "Your data is stuck in spreadsheets", "Numbers live in different files and systems, so every report starts with copying and pasting."),
+        ("clock", "Reports take days to build", "Someone rebuilds the same monthly report by hand, and it is out of date by the time it is sent."),
+        ("shield", "Nobody trusts the numbers", "Two reports give two different answers, so meetings are spent checking figures instead of deciding."),
+        ("compass", "There is no clear plan", "You know data and AI could help, but not where to start or what it should cost."),
     ]
     steps = [
         ("A free 20-minute call", "You don’t need to share any data."),
@@ -673,96 +686,181 @@ def build_data_ai(d):
         ("Delivery in agreed stages", "With a short check-in each week."),
         ("Handover with documentation", "So you own and understand what we built."),
     ]
-    svc = "\n".join(f'        <div class="card"><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for a, b in services)
-    svc += '\n        <div class="card accent"><h3>Not sure where to start?</h3><p style="margin-bottom:16px">Tell us about your data on a free 20-minute call.</p>' \
-           f'<a class="link" style="color:#fff" href="{call}">Book a free call →</a></div>'
-    st = "\n".join(
-        f'        <div class="card"><h3>{escape(x[0])}</h3><p class="price">' + '&nbsp;/ '.join(f'<span>{escape(v)}</span>' for v in x[1].split(' / ')) + '</p>'
-        + (f'<p>{escape(x[2])}</p>' if len(x) > 2 else '') + '</div>' for x in starts)
-    hw = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
+    stats = [("20", " min", "Free first call, no data needed"),
+             ("3", " days", "To a written proposal with a fixed price (working days)"),
+             ("3", " markets", "The UK, the US and Canada")]
+    plans = [
+        ("Data Clinic", "£95 / $150 / C$195", "1 hour", "One hour on one data question.",
+         ["A live session on a report, a model or a question", "Practical next steps you can act on"], "Book a Data Clinic"),
+        ("Data Health Check", "from £900 / $1,400 / C$1,800", "Typically 2 days", "A short review of your data, reporting and tools.",
+         ["Review of your data, reports and tools", "A prioritised plan for what to fix first"], "Get a quote"),
+        ("Power BI Dashboard", "from £1,350 / $2,100 / C$2,700", "Typically 3 days", "A dashboard designed, built and handed over in a few days.",
+         ["Designed around the questions you ask", "Built in Power BI and handed over", "Documentation included"], "Get a quote"),
+        ("Automated Reporting", "from £2,200 / $3,200 / C$4,000", "Typically 4 days", "Your recurring reports, automated end to end.",
+         ["Manual spreadsheets replaced", "Reports that refresh themselves", "Handover with documentation"], "Get a quote"),
+    ]
+    faqs = [
+        ("Should I start with the free call or the Data Clinic?",
+         "Start with the free 20-minute call if you want to talk through a project and get a quote. Book the Data Clinic if you have one specific question and want an hour of hands-on help."),
+        ("Do I need to share any data on the first call?",
+         "No. The first call is a conversation about what you want to improve and whether we are the right fit."),
+        ("How are prices set?",
+         "Every job has a fixed scope and a fixed price, agreed in writing before work starts. The prices on this page are starting prices; your written proposal gives the exact figure."),
+        ("How quickly will I get a proposal?",
+         "Within 3 working days of the call."),
+        ("Do you work with organisations outside the UK?",
+         "Yes. We work remotely with charities and companies in the UK, the US and Canada, and quote in pounds, US dollars or Canadian dollars."),
+        ("Can you work alongside our own team?",
+         "Yes. Strategy and training is one of our services, and every project ends with a handover and documentation so your team can carry the work forward."),
+        ("What about larger projects?",
+         "Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract of 3, 6 or 12 months. Both are quoted after a call."),
+    ]
+
+    svc = "\n".join(f'          <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in services)
+    pain = "\n".join(f'        <div class="card">{icon(i)}<h3>{escape(t)}</h3><p>{escape(x)}</p></div>' for i, t, x in pains)
+    stp = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
+    sts = "\n".join(f'      <div><b><span data-count="{n}">{n}</span>{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
+
+    def plan(p, featured):
+        name, price, time, desc, items, btn = p
+        pr = '&nbsp;/ '.join(f'<span>{escape(v)}</span>' for v in price.split(' / '))
+        lis = "".join(f'<li>{escape(x)}</li>' for x in items)
+        return (f'        <div class="plan{" featured" if featured else ""}">\n'
+                f'          <div class="plan-head"><h3>{escape(name)}</h3></div>\n'
+                f'          <div class="plan-body"><p class="price">{pr}</p><p class="time">{escape(time)}</p>'
+                f'<p>{escape(desc)}</p><ul class="checks">{lis}</ul></div>\n'
+                f'          <a class="btn" href="{mailto(d["email"], name)}">{escape(btn)}</a>\n'
+                f'        </div>')
+    pls = "\n".join(plan(p, i == len(plans) - 1) for i, p in enumerate(plans))
+    faq = "\n".join(f'        <details{" open" if i == 0 else ""}><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+                    for i, (q, a) in enumerate(faqs))
     others = [o for o in DIVISIONS if o is not d]
     other_rows = "\n".join(f"""        <a class="card" href="/{o["slug"]}/" style="text-decoration:none">
           <span class="tag">{escape(o["band"])}</span><h3>{escape(o["name"])}</h3><p>{escape(o["line"])}</p>
         </a>""" for o in others)
-    body = f"""  <div class="wrap">
-    <div class="div-hero">
+
+    body = f"""<div class="dai-hero">
+  <img class="bg" src="/assets/img/{d["slug"]}.jpg" alt="" width="800" height="603" decoding="async">
+  <div class="wrap">
+    <div class="dai-hero-grid">
       <div>
-        <img class="brandmark" src="/assets/{dark_logo(d)}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
+        <img class="brandmark" src="/assets/ariop-data-ai-on-dark.svg" alt="{escape(d["name"])}" width="{logo_w(d, 36)}" height="36">
         <h1>Data and AI services for <em>charities and growing companies.</em></h1>
-        <p class="lead" style="margin-top:22px">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
-        <div class="btns"><a class="btn" href="{call}">Book a free 20-minute call</a><a class="btn ghost" href="#services">What we do</a></div>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
         <span class="status">{escape(d["launch"])}</span>
       </div>
-      <div class="hero-side">
-      {media(d, caption=True)}
-      <div class="panel">
-        <h2>Who we work with</h2>
-        <p style="margin:0 0 18px;color:var(--ink)">Charities and companies in the UK, US and Canada that have outgrown spreadsheets but don’t need a full-time data team.</p>
-        <ul>
-          <li><b>Fixed scope, fixed price</b><span>Agreed in writing before we start</span></li>
-          <li><b>Remote</b><span>Working hours that suit the UK, US and Canada</span></li>
-        </ul>
-      </div>
+      <div class="dai-card">
+        <p class="eyebrow">Free 20-minute call</p>
+        <h2>Talk through your data</h2>
+        <p>Tell us what you want to improve. You don’t need to share any data, and you get a written proposal with a fixed price within 3 working days.</p>
+        <a class="btn" href="{call}">Book a free call</a>
+        <a class="link" href="#prices">See prices</a>
       </div>
     </div>
   </div>
+  <p class="ai-cap">Background: illustration made with AI.</p>
+</div>
 
-  <section class="paper" id="services" aria-labelledby="what-title">
+  <section class="dai-band" aria-labelledby="stack-title">
     <div class="wrap">
-      <div class="head">
-        <h2 id="what-title">What we <em>do</em></h2>
-        <p>Specialist data and AI work for teams that want clear numbers and less manual reporting.</p>
+      <span class="rule" aria-hidden="true"></span>
+      <h2 id="stack-title">Built on the tools your team already uses.</h2>
+      <p>We work in <b>Power BI</b>, <b>Microsoft Fabric</b> and <b>SQL</b>.</p>
+      <p class="small">Remote, for charities and companies in the UK, the US and Canada.</p>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="what-title">
+    <div class="wrap dai-split">
+      <div>
+        <h2 id="what-title" class="dai-big">From spreadsheets to <em>clear decisions.</em></h2>
+        <span class="rule" aria-hidden="true"></span>
+        <div class="btns"><a class="btn" href="{call}">Book a free call</a></div>
       </div>
-      <div class="grid">
+      <div class="prose">
+        <p class="dai-intro">We work with charities and companies in the UK, US and Canada that have outgrown spreadsheets but don’t need a full-time data team.</p>
+        <ul class="dai-list">
 {svc}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="start" aria-labelledby="start-title">
+  <section class="dai-dark" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="head">
-        <h2 id="start-title">Ways to <em>start</em></h2>
-        <p>Short jobs are fixed-price projects of 1 hour to 7 days. Larger work, such as a data platform, is delivered in phases you can stop after, or as a 3, 6 or 12 month fixed-term contract. Both are quoted after a call.</p>
+      <div class="center-head">
+        <h2 id="why-title">Why your data isn’t <em>working for you</em> yet.</h2>
+        <p>If any of these sound familiar, we can help.</p>
       </div>
       <div class="grid four">
-{st}
+{pain}
       </div>
     </div>
   </section>
 
-  <section class="paper" aria-labelledby="how-title">
+  <section aria-labelledby="how-title">
     <div class="wrap">
-      <div class="head">
-        <h2 id="how-title">How we <em>work</em></h2>
-        <p>Simple, clear steps from first call to handover.</p>
+      <div class="center-head">
+        <h2 id="how-title">Four steps from first call to <em>handover.</em></h2>
+        <p>Simple, clear steps, with a fixed price agreed before we start.</p>
       </div>
-      <ol class="steps four">
-{hw}
+      <ol class="dai-steps">
+{stp}
       </ol>
     </div>
   </section>
 
-  <section aria-labelledby="about-div-title">
-    <div class="wrap split">
-      <h2 id="about-div-title">About <em>Ariop Data &amp; AI</em></h2>
-      <div class="prose">
-        <p>Ariop Data &amp; AI is a division of Ariop Group Limited, a UK technology group. Build. Innovate. Create. Scale.</p>
+  <div class="dai-stats">
+    <div class="wrap">
+{sts}
+    </div>
+  </div>
+
+  <section id="prices" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="center-head">
+        <h2 id="start-title">Choose the support that fits your <em>next step.</em></h2>
+        <p>Short jobs are fixed-price projects of 1 hour to 7 days, agreed in writing before we start.</p>
       </div>
+      <div class="dai-unsure"><p>Not sure where to start? Talk it through on a free 20-minute call.</p><a class="btn" href="{call}">Book a free call</a></div>
+      <div class="plans">
+{pls}
+      </div>
+      <p class="dai-note">Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract of 3, 6 or 12 months. Both are quoted after a call.</p>
     </div>
   </section>
 
-{callout("Book a free 20-minute call", "No data needed. Email data@ariop.co.uk and we will reply as soon as we can.", ("Book a free call", call), ("All contact options", "/contact/"))}
+  <section class="paper" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions people ask <em>before we start.</em></h2>
+      </div>
+      <div class="faq">
+{faq}
+      </div>
+    </div>
+  </section>
 
   <section aria-labelledby="group-title">
     <div class="wrap">
       <div class="head">
         <h2 id="group-title">Part of <em>Ariop Group</em></h2>
-        <p>Ariop Data &amp; AI is one of five divisions of Ariop Group Limited, sharing one brand, one set of tools and one standard of quality.</p>
+        <p>Ariop Data &amp; AI is one of five divisions of Ariop Group Limited, a UK technology group, sharing one brand, one set of tools and one standard of quality.</p>
       </div>
       <div class="grid tints" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 {other_rows}
       </div>
+    </div>
+  </section>
+
+  <section class="dai-cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Let’s talk about your data.</h2>
+      <p>In a free 20-minute call we’ll talk about what you want to improve and whether we are the right fit. No data needed.</p>
+      <div class="btns"><a class="btn" href="{call}">Book a free call</a><a class="btn ghost" href="/contact/">All contact options</a></div>
+      <p class="small">Or email <a href="mailto:data@ariop.co.uk">data@ariop.co.uk</a> and we will reply as soon as we can.</p>
     </div>
   </section>"""
     page("/data-ai/", "Ariop Data & AI | Power BI, data engineering and AI services",
