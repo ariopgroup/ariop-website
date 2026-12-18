@@ -23,7 +23,7 @@ const SIZES = [
 ];
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain',
+  '.png': 'image/png', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain',
 };
 
 const args = process.argv.slice(2);
@@ -57,7 +57,7 @@ if (!base) { server = await serveFolder(); base = `http://127.0.0.1:${server.add
 const outDir = join(ROOT, 'screenshots', base.startsWith('http://127.0.0.1') ? 'local' : 'live');
 await mkdir(outDir, { recursive: true });
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 let failures = 0;
 try {
   for (const size of SIZES) {

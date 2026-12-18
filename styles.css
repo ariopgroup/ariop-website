@@ -487,3 +487,18 @@ footer .base{border-top:1px solid rgba(201,203,239,.2);margin-top:48px;padding-t
 @media (max-width:980px){.products .product{flex-basis:calc((100% - 28px) / 2)}}
 @media (max-width:640px){.products{gap:22px}.products .product{flex-basis:100%}.product-pic{--rx:4deg;--ry:-4deg}}
 @media (prefers-reduced-motion:reduce){.product-pic{transition:none}}
+
+/* ---------- Puddle Meadow clips (Studios): silent loops, the still shows on phones and with reduced motion */
+video.pic{display:block;background:var(--tint-2)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.reel{margin:0}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);background:var(--tint-2)}
+.reel figcaption{font-weight:700;margin-top:14px}
+@media (max-width:980px){.reels{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.reels{grid-template-columns:1fr}}
+.studio-band .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+.studio-band h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 18px}
+.studio-band p{color:var(--muted);font-size:17px;margin:0 0 28px}
+.studio-band .eyebrow{margin-bottom:14px}
+.studio-band video.pic{aspect-ratio:16/9}
+@media (max-width:980px){.studio-band .wrap{grid-template-columns:1fr;gap:32px}}

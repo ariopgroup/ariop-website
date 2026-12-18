@@ -92,3 +92,22 @@ if (!hasWebGL()) document.documentElement.classList.add('no-gl');
 else if (document.querySelector('[data-fx]')) {
   import('./islands.jsx').then((m) => m.mount()).catch(() => document.documentElement.classList.add('no-gl'));
 }
+
+// ---------- Puddle Meadow clips: play only on wider screens, while on screen and while motion is on.
+// Phones and "reduce motion" keep the still (poster); the video file is never fetched for them.
+const wide = window.matchMedia('(min-width: 641px)');
+const clips = [...document.querySelectorAll('video[data-clip]')];
+const inView = new Set();
+const syncClips = () => clips.forEach((v) => {
+  if (fx.get().moving && wide.matches && inView.has(v)) v.play().catch(() => {});
+  else v.pause();
+});
+if (clips.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+    syncClips();
+  }, { rootMargin: '100px' });
+  clips.forEach((v) => io.observe(v));
+  fx.subscribe(syncClips);
+  wide.addEventListener?.('change', syncClips);
+}
