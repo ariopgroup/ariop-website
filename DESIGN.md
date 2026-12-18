@@ -120,7 +120,7 @@ Ariop Group Limited is a tech-led holding and operating group with five division
 
 The style is **Light** (chosen by Bea on 16 Dec 2026, replacing "Glow"; modelled on the layout, palette and polish of onboardmeetings.com, without copying its text, pictures or brand): clean white and soft lavender pages, deep indigo text, violet pill buttons and headline words that shine in a violet-to-coral gradient. It should feel modern and less generic, and credible to a charity finance lead or a company director at first glance.
 
-Audience: organisations and buyers in the UK (primary), the US and Canada.
+Audience: businesses and organisations of every kind (charities included, but never named as the only sector), worldwide, with a focus on the UK (primary), the US and Canada (Bea, 18 Dec 2026).
 
 ## Colors
 

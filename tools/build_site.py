@@ -18,15 +18,15 @@ DIVISIONS = [
         slug="data-ai", name="Ariop Data & AI", short="Data & AI", logo="ariop-data-ai.svg",
         menu="Intelligence and consulting", band="Services",
         line="Intelligence that drives decisions.",
-        summary="Power BI dashboards, data engineering, data quality and AI for charities and growing companies.",
+        summary="Power BI dashboards, data engineering, data quality and AI for businesses and organisations of every kind.",
         launch="Launching 19 December 2026", email="data@ariop.co.uk",
         h1="Intelligence that <em>drives decisions.</em>",
         lead="Ariop Data & AI helps organisations turn their data into clear reporting, better decisions and practical automation, from a one-hour clinic to a longer data partnership.",
         cta=("Book a consultation", "Ariop Data & AI consultation"), cta2=("See our services", "#services"),
         panel_title="At a glance",
-        panel=[("Who we help", "Charities, small and medium businesses and growing companies"),
+        panel=[("Who we help", "Businesses and organisations of any size and sector, charities included"),
                ("How we work", "Fixed-scope packages or fixed-term data partnerships"),
-               ("Where", "Remote, for the UK, US and Canada")],
+               ("Where", "Remote, worldwide, with a focus on the UK, US and Canada")],
         what_title="Services", what_intro="Specialist data and AI work, scoped clearly before it starts.",
         what=[("Analytics and BI", "Power BI dashboards and reports that show what is happening and why."),
               ("Data engineering", "Pipelines, SQL, data warehousing and Microsoft Fabric, built to be reliable."),
@@ -49,10 +49,10 @@ DIVISIONS = [
         summary="SaaS products, AI-powered tools and workflow automation that save people time.",
         launch="First product launching 19 December 2026", email="labs@ariop.co.uk",
         h1="Technology that <em>solves problems.</em>",
-        lead="Ariop Labs builds software products, AI-powered tools and automations that make everyday work simpler for small businesses, charities and professionals.",
+        lead="Ariop Labs builds software products, AI-powered tools and automations that make everyday work simpler for businesses, organisations and professionals everywhere.",
         cta=("Join early access", "Ariop Labs early access"), cta2=("What we build", "#services"),
         panel_title="At a glance",
-        panel=[("Who it is for", "Small and medium businesses, charities and professionals"),
+        panel=[("Who it is for", "Businesses, organisations and professionals of every kind"),
                ("What we make", "Subscription software and AI tools"),
                ("First product", "A reporting tool, in pilot for December 2026")],
         what_title="What we build", what_intro="Products that start from real problems we see in the work of the wider group.",
@@ -388,7 +388,7 @@ def build_home():
       </div>
       <div class="tiles">
         <div class="tile"><img src="/assets/img/labs.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b data-count="5">5</b><span>Specialist divisions under one group</span></div>
-        <div class="tile"><img src="/assets/img/data-ai.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b data-count="3">3</b><span>Target markets: the UK, the US and Canada</span></div>
+        <div class="tile"><img src="/assets/img/data-ai.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b>Global</b><span>Customers worldwide, with a focus on the UK, the US and Canada</span></div>
         <div class="tile"><img src="/assets/img/digital.jpg" alt="" width="800" height="603" loading="lazy" decoding="async"><b>2026</b><span>Founded in England and Wales</span></div>
       </div>
     </div>
@@ -431,7 +431,7 @@ def build_home():
     <div class="wrap">
       <div class="center-head">
         <h2 id="markets-title">Built with a <em>global perspective.</em></h2>
-        <p>We are based in the United Kingdom and build for customers in three target markets from day one, with local currencies and working hours that suit each one.</p>
+        <p>We are based in the United Kingdom and work with customers anywhere in the world. Three markets get special focus from day one, with local currencies and working hours that suit each one.</p>
       </div>
       <div class="grid tints">
         <div class="card market"><span class="code">UK</span><h3>United Kingdom</h3><p>Our home market and registered base.</p></div>
@@ -461,7 +461,7 @@ def build_home():
 
 {cta_band()}'''
     page("/", "Ariop Group Limited · Turning ideas into lasting value",
-         "Ariop Group is a technology-led group of five divisions: Data & AI, Labs, Digital, Studios and Store, building for the UK, US and Canada.",
+         "Ariop Group is a technology-led group of five divisions: Data & AI, Labs, Digital, Studios and Store, building for customers worldwide, with a focus on the UK, US and Canada.",
          "home", body, og_title="Ariop Group · Turning ideas into lasting value")
 
 
@@ -564,7 +564,7 @@ def build_about():
         <tr><th scope="row">Registered in</th><td>England and Wales</td></tr>
         <tr><th scope="row">Incorporated</th><td>24 November 2026</td></tr>
         <tr><th scope="row">Registered office</th><td>71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom</td></tr>
-        <tr><th scope="row">Target markets</th><td>United Kingdom, United States and Canada</td></tr>
+        <tr><th scope="row">Markets</th><td>Worldwide, with a focus on the United Kingdom, United States and Canada</td></tr>
         <tr><th scope="row">Contact</th><td><a class="link" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a></td></tr>
       </table>
     </div>
@@ -688,7 +688,7 @@ def build_data_ai(d):
     ]
     stats = [("20", " min", "Free first call, no data needed"),
              ("3", " days", "To a written proposal with a fixed price (working days)"),
-             ("3", " markets", "The UK, the US and Canada")]
+             ("Global", "", "Worldwide, with a focus on the UK, the US and Canada")]
     plans = [
         ("Data Clinic", "£95 / $150 / C$195", "1 hour", "One hour on one data question.",
          ["A live session on a report, a model or a question", "Practical next steps you can act on"], "Book a Data Clinic"),
@@ -709,7 +709,7 @@ def build_data_ai(d):
         ("How quickly will I get a proposal?",
          "Within 3 working days of the call."),
         ("Do you work with organisations outside the UK?",
-         "Yes. We work remotely with charities and companies in the UK, the US and Canada, and quote in pounds, US dollars or Canadian dollars."),
+         "Yes. We work remotely with organisations anywhere in the world. Our main focus is the UK, the US and Canada, and we quote in pounds, US dollars or Canadian dollars."),
         ("Can you work alongside our own team?",
          "Yes. Strategy and training is one of our services, and every project ends with a handover and documentation so your team can carry the work forward."),
         ("What about larger projects?",
@@ -719,7 +719,7 @@ def build_data_ai(d):
     svc = "\n".join(f'          <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in services)
     pain = "\n".join(f'        <div class="card">{icon(i)}<h3>{escape(t)}</h3><p>{escape(x)}</p></div>' for i, t, x in pains)
     stp = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
-    sts = "\n".join(f'      <div><b><span data-count="{n}">{n}</span>{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
+    sts = "\n".join(f'      <div><b>' + (f'<span data-count="{n}">{n}</span>' if n.isdigit() else n) + f'{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
 
     def plan(p, featured):
         name, price, time, desc, items, btn = p
@@ -745,7 +745,7 @@ def build_data_ai(d):
     <div class="dai-hero-grid">
       <div>
         <img class="brandmark" src="/assets/ariop-data-ai-on-dark.svg" alt="{escape(d["name"])}" width="{logo_w(d, 36)}" height="36">
-        <h1>Data and AI services for <em>charities and growing companies.</em></h1>
+        <h1>Data and AI services for <em>every kind of business.</em></h1>
         <span class="rule" aria-hidden="true"></span>
         <p class="lead">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
         <span class="status">{escape(d["launch"])}</span>
@@ -767,7 +767,7 @@ def build_data_ai(d):
       <span class="rule" aria-hidden="true"></span>
       <h2 id="stack-title">Built on the tools your team already uses.</h2>
       <p>We work in <b>Power BI</b>, <b>Microsoft Fabric</b> and <b>SQL</b>.</p>
-      <p class="small">Remote, for charities and companies in the UK, the US and Canada.</p>
+      <p class="small">Remote, for businesses and organisations worldwide, with a focus on the UK, the US and Canada.</p>
     </div>
   </section>
 
@@ -779,7 +779,7 @@ def build_data_ai(d):
         <div class="btns"><a class="btn" href="{call}">Book a free call</a></div>
       </div>
       <div class="prose">
-        <p class="dai-intro">We work with charities and companies in the UK, US and Canada that have outgrown spreadsheets but don’t need a full-time data team.</p>
+        <p class="dai-intro">We work with any business or organisation, from start-ups and companies to charities, that has outgrown spreadsheets but doesn’t need a full-time data team. We work worldwide, with a focus on the UK, US and Canada.</p>
         <ul class="dai-list">
 {svc}
         </ul>
@@ -864,7 +864,7 @@ def build_data_ai(d):
     </div>
   </section>"""
     page("/data-ai/", "Ariop Data & AI | Power BI, data engineering and AI services",
-         "Data and AI services for charities and growing companies: Power BI dashboards, data engineering, data quality and AI automation. Fixed scope, fixed price.",
+         "Data and AI services for every kind of business, charities included: Power BI dashboards, data engineering, data quality and AI automation. Fixed scope, fixed price.",
          d["slug"], body, raw_title=True)
 
 
@@ -878,7 +878,7 @@ def build_contact():
     <div class="page-hero">
       <p class="eyebrow">Contact</p>
       <h1>Let’s build something <em>meaningful.</em></h1>
-      <p class="lead">For enquiries, partnerships or customer support, email the team that fits best and we will reply as soon as we can. We work with customers in the UK, US and Canada.</p>
+      <p class="lead">For enquiries, partnerships or customer support, email the team that fits best and we will reply as soon as we can. We work with customers worldwide, with a focus on the UK, US and Canada.</p>
       <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
     </div>
   </div>
