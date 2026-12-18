@@ -204,6 +204,44 @@ def products_section():
 '''
 
 
+def studios_band(current="home"):
+    # Real 3D characters from Ariop Studios on every page: right under the hero (home: under the logo strip,
+    # privacy: above the footer), each page with its own scene.
+    return f'''  <section class="studio-band" aria-labelledby="band-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">From Ariop Studios</p>
+        <h2 id="band-title">Our own characters, <em>in 3D.</em></h2>
+        <p>Pip, Fizz and Bobo star in Puddle Meadow, our animated series for under-7s. Every character and story is original and owned by Ariop.</p>
+        <div class="btns"><a class="btn" href="/studios/">Meet Puddle Meadow</a></div>
+      </div>
+      <figure class="media">{clip(BAND_CLIP[current])}<figcaption>Puddle Meadow by Ariop Studios. Animation made with AI.</figcaption></figure>
+    </div>
+  </section>
+'''
+
+
+def meadow_section():
+    cards = "\n".join(f'        <figure class="reel">{clip(n)}<figcaption>{escape(t)}</figcaption></figure>' for n, t in [
+        ("pip-and-ducklings", "Pip and the five little ducklings"),
+        ("pip-puddle", "Pip, the duckling with red rain booties"),
+        ("bobo", "Bobo, the bunny who lost a booty"),
+    ])
+    return f'''  <section class="meadow" aria-labelledby="meadow-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="meadow-title">Meet <em>Puddle Meadow</em></h2>
+        <p>Short scenes from our 3D series for under-7s, with Pip, Fizz, Bobo and friends. Animation made with AI.</p>
+      </div>
+      <div class="reels">
+{cards}
+      </div>
+    </div>
+  </section>
+
+'''
+
+
 NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
 
 
@@ -256,7 +294,38 @@ PICTURES = {
 }
 
 
+# Short silent loops cut from Puddle Meadow, Ariop Studios' own 3D series (shots from Season 1, made with AI in Higgsfield).
+# Saved in assets/clips/ (H.264, 960x540, no sound). Each has a .jpg still of the same name: phones and "reduce motion"
+# only ever get the still; site.js plays the loop on wider screens while it is on screen.
+CLIPS = {
+    "friends": "Pip the duckling, Bobo the bunny and Fizz the frog splashing in a puddle",
+    "pip-and-ducklings": "Pip with the five little ducklings at the pond",
+    "pip-puddle": "Pip standing in a rippling puddle",
+    "bobo": "Bobo the bunny sitting by the puddles with one blue booty",
+    "dance": "Pip, Bobo and Fizz dancing in the meadow under an umbrella",
+    "rainbow": "Pip, Bobo and Fizz under a rainbow after the rain",
+    "search": "Bobo, Pip and Fizz searching the meadow, peeking behind a flower",
+    "idea": "Fizz the frog hopping in with an umbrella and a clever idea",
+    "ladybird": "Bobo the bunny sitting by the pond with Dot the ladybird",
+    "booty-boat": "Dot the ladybird sailing across the pond in Bobo's blue booty",
+    "together": "Pip, Bobo, Fizz and the five little ducklings together",
+    "meadow": "Puddle Meadow after the rain: the nest, the stepping stones and a rainbow",
+}
+
+# Each page gets its own scene in the "From Ariop Studios" band.
+BAND_CLIP = {"home": "dance", "about": "rainbow", "data-ai": "search", "labs": "idea", "digital": "ladybird",
+             "store": "booty-boat", "contact": "together", "privacy": "meadow"}
+
+
+def clip(name, cls="pic"):
+    return (f'<video class="{cls}" data-clip muted loop playsinline preload="none" poster="/assets/clips/puddle-meadow-{name}.jpg" '
+            f'width="960" height="540" aria-label="{escape(CLIPS[name])}"><source src="/assets/clips/puddle-meadow-{name}.mp4" type="video/mp4"></video>')
+
+
 def media(d, caption=False):
+    if d["slug"] == "studios":
+        cap = '<figcaption>Puddle Meadow by Ariop Studios. Animation made with AI.</figcaption>' if caption else ""
+        return f'<figure class="media">{clip("friends")}{cap}</figure>'
     alt, obj = PICTURES[d["slug"]]
     cap = '<figcaption>Illustration made with AI.</figcaption>' if caption else ""
     return (f'<figure class="media"><img class="pic" src="/assets/img/{d["slug"]}.jpg" alt="Illustration: {escape(alt)}" '
@@ -334,9 +403,11 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
         hero_end = body.index('\n    </div>', len(start)) + len('\n    </div>')
         if body.startswith('\n  </div>', hero_end):  # the hero is the only thing in its wrap
             end = hero_end + len('\n  </div>')
-            body = zone + body[:end] + '\n</div>' + body[end:]
+            body = zone + body[:end] + '\n</div>\n<!--band-->' + body[end:]
         else:  # more content shares the wrap (privacy page): close it after the hero and reopen
             body = zone + body[:hero_end] + '\n  </div>\n</div>\n  <div class="wrap">' + body[hero_end:]
+    band = studios_band(current) if current in BAND_CLIP and current != "home" else ""
+    body = body.replace("<!--band-->", band) if "<!--band-->" in body else body + "\n" + band
     full_title = title if (raw_title or title.startswith("Ariop Group")) else f"{title} · Ariop Group"
     html = f'''<!doctype html>
 <html lang="en-GB">
@@ -435,6 +506,7 @@ def build_home():
     </div>
   </div>
 
+{studios_band()}
   <section aria-labelledby="proof-title">
     <div class="wrap proof">
       <div>
@@ -667,7 +739,7 @@ def build_division(d):
     </div>
   </div>
 
-{products_section() if d["slug"] == "digital" else ""}  <section class="paper" id="services" aria-labelledby="what-title">
+{products_section() if d["slug"] == "digital" else ""}{meadow_section() if d["slug"] == "studios" else ""}  <section class="paper" id="services" aria-labelledby="what-title">
     <div class="wrap">
       <div class="head">
         <h2 id="what-title">{escape(d["what_title"])}</h2>
@@ -816,6 +888,7 @@ def build_data_ai(d):
   </div>
   <p class="ai-cap">Background: illustration made with AI.</p>
 </div>
+<!--band-->
 
   <section class="dai-band" aria-labelledby="stack-title">
     <div class="wrap">
