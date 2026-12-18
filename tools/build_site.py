@@ -77,11 +77,11 @@ DIVISIONS = [
         launch="Launching 19 December 2026", email="digital@ariop.co.uk",
         h1="Products for <em>everyday life.</em>",
         lead="Ariop Digital creates well-designed templates, planners, printables and guides that help people organise their work, home and learning.",
-        cta=("Get launch updates", "Ariop Digital launch updates"), cta2=("Browse the range", "#services"),
+        cta=("Get launch updates", "Ariop Digital launch updates"), cta2=("Shop the products", "#shop"),
         panel_title="At a glance",
         panel=[("Who it is for", "Individuals, professionals, small businesses and educators"),
                ("Formats", "Instant downloads in A4 and US Letter"),
-               ("Where to buy", "Online marketplaces and our own shop, from launch")],
+               ("Where to buy", "Our Payhip shop and our Etsy shop")],
         what_title="The range", what_intro="Instant downloads, ready to use straight away.",
         what=[("Planners and journals", "Daily, weekly and goal planners to stay organised."),
               ("Excel and business templates", "Budgets, trackers and business documents that do the maths for you."),
@@ -148,6 +148,61 @@ DIVISIONS = [
         ways_note="Email us about wholesale, supply or an order.",
     ),
 ]
+
+# Ariop Digital products on sale now (checked on the Payhip shop, 18 Dec 2026). Same GBP price on Payhip and Etsy.
+# Pictures are the Payhip listing covers, saved in assets/img/products/ so the page makes no third-party requests.
+# Leave etsy="" for a product that is not on Etsy yet: only the Payhip button shows.
+PRODUCTS = [
+    dict(name="Personal Budget Tracker 2027", img="personal-budget-tracker-2027", kind="Excel + Google Sheets",
+         line="Plan every month, track every pound and watch your savings grow. 10 tabs, monthly and yearly views.",
+         price="£6.99", payhip="https://payhip.com/b/vUuxV", etsy="https://ariopdigital.etsy.com/listing/4642166055"),
+    dict(name="30-Day Money Reset", img="30-day-money-reset", kind="Printable PDF",
+         line="Cut what you don’t need, clear debt and start saving. 17 pages, start any day of the year.",
+         price="£4.99", payhip="https://payhip.com/b/IbMhj", etsy="https://ariopdigital.etsy.com/listing/4642143416"),
+    dict(name="January Money Reset 2027", img="january-money-reset-2027", kind="Printable PDF",
+         line="Recover from Christmas, cut what you don’t need, clear debt and start saving. 17 pages.",
+         price="£3.99", payhip="https://payhip.com/b/i3sG6", etsy="https://ariopdigital.etsy.com/listing/4642144051"),
+    dict(name="Christmas Budget & Gift Tracker 2026", img="christmas-budget-gift-tracker-2026", kind="Excel + Google Sheets",
+         line="Plan every gift, stay on budget and save ahead for next year. 7 tabs, reusable every year.",
+         price="£3.49", payhip="https://payhip.com/b/qnEN1", etsy="https://ariopdigital.etsy.com/listing/4641331549"),
+    dict(name="Puddle Meadow Christmas Activity Pack", img="puddle-meadow-christmas-activity-pack", kind="Printable PDF",
+         line="24 pages of colouring scenes, puzzles and gift tags for ages 3 to 7, with Pip and friends.",
+         price="£3.49", payhip="https://payhip.com/b/le1Fo", etsy="https://ariopdigital.etsy.com/listing/4641329498"),
+]
+
+
+def products_section():
+    cards = []
+    for p in PRODUCTS:
+        name = escape(p["name"])
+        etsy = (f'<a class="btn ghost" href="{p["etsy"]}" rel="noopener" aria-label="Buy {name} on Etsy">Buy on Etsy</a>'
+                if p["etsy"] else "")
+        cards.append(f'''        <article class="product" data-tilt>
+          <a class="product-pic" href="{p["payhip"]}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/products/{p["img"]}.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"><span class="glare"></span></a>
+          <div class="product-body">
+            <span class="tag">{escape(p["kind"])}</span>
+            <h3>{name}</h3>
+            <p>{escape(p["line"])}</p>
+            <p class="price">{p["price"]}</p>
+            <div class="btns"><a class="btn" href="{p["payhip"]}" rel="noopener" aria-label="Buy {name} on Payhip">Buy on Payhip</a>{etsy}</div>
+          </div>
+        </article>''')
+    cards = "\n".join(cards)
+    return f'''  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="shop-title">Shop the <em>products</em></h2>
+        <p>Instant downloads in UK and US versions, ready to use in minutes. Pay securely on Payhip or Etsy, which handle checkout and delivery.</p>
+      </div>
+      <div class="products">
+{cards}
+      </div>
+      <p class="shop-note">Prices in GBP.</p>
+    </div>
+  </section>
+
+'''
+
 
 NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
 
@@ -612,7 +667,7 @@ def build_division(d):
     </div>
   </div>
 
-  <section class="paper" id="services" aria-labelledby="what-title">
+{products_section() if d["slug"] == "digital" else ""}  <section class="paper" id="services" aria-labelledby="what-title">
     <div class="wrap">
       <div class="head">
         <h2 id="what-title">{escape(d["what_title"])}</h2>

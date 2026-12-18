@@ -37,7 +37,7 @@ document.body.appendChild(btn);
 
 // ---------- scroll reveals (only when motion is on; content is visible without them)
 let ctx = null;
-const REVEAL = 'main section .head, main .row, main .card, main .market, main .value, main .steps li, main .callout, main .emails div, main .stat, main .prose, main .legal > h2, main .feature, main .tile, main .center-head, main .showcase, main .quote-card';
+const REVEAL = 'main section .head, main .row, main .card, main .market, main .value, main .steps li, main .callout, main .emails div, main .stat, main .prose, main .legal > h2, main .feature, main .tile, main .center-head, main .showcase, main .quote-card, main .product';
 function startMotion() {
   ctx = gsap.context(() => {
     gsap.utils.toArray(REVEAL).forEach((el) => {
@@ -63,6 +63,26 @@ hover('main .card, main .market, main .media', (el) => {
 });
 let wasMoving = fx.get().moving;
 fx.subscribe((s) => { if (s.moving === wasMoving) return; wasMoving = s.moving; s.moving ? startMotion() : stopMotion(); });
+
+// ---------- product pictures tilt in 3D toward the pointer (mouse or pen; the still pose is in styles.css)
+document.querySelectorAll('[data-tilt]').forEach((card) => {
+  const pic = card.querySelector('.product-pic');
+  if (!pic) return;
+  card.addEventListener('pointermove', (e) => {
+    if (!fx.get().moving || e.pointerType === 'touch') return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add('tilting');
+    pic.style.setProperty('--ry', `${(x - 0.5) * 16}deg`);
+    pic.style.setProperty('--rx', `${(0.5 - y) * 12}deg`);
+    pic.style.setProperty('--gx', `${x * 100}%`);
+    pic.style.setProperty('--gy', `${y * 100}%`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.classList.remove('tilting');
+    ['--rx', '--ry', '--gx', '--gy'].forEach((v) => pic.style.removeProperty(v));
+  });
+});
 
 // ---------- WebGL effects
 function hasWebGL() {
