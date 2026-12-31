@@ -98,20 +98,20 @@ DIVISIONS = [
         slug="studios", name="Ariop Studios", short="Studios", logo="ariop-studios.svg",
         menu="Media and entertainment", band="Media",
         line="Stories that inspire.",
-        summary="Animated series and films for different ages, from under-7s to families, plus books and YouTube channels.",
+        summary="Animated series and films for different ages, from young children to adults, plus books and YouTube channels.",
         launch="Launching 18 December 2026", email="studios@ariop.co.uk",
         h1="Stories that <em>inspire.</em>",
-        lead="Ariop Studios is an animation studio with several series and channels, each made for its own audience: young children, older kids and families. We tell original stories through animation, books and online video.",
+        lead="Ariop Studios is an animation studio with several series and channels, each made for its own audience: young children, teens and adults. We tell original stories through animation, books and online video.",
         cta=("Partnerships and licensing", "Ariop Studios partnerships"), cta2=("What we create", "#services"),
         panel_title="At a glance",
-        panel=[("Who it is for", "Young children, older kids and families"),
+        panel=[("Who it is for", "Young children, teens and adults"),
                ("First series", "Puddle Meadow, a 3D animated series for under-7s"),
-               ("Coming next", "A blocky-style adventure series for 7+ and Bible story films for families"),
+               ("Coming next", "Nexus Drifters, an adventure series for teens, and Light to Keep Bible stories for adults"),
                ("Where to watch and read", "YouTube and Amazon, from launch")],
         what_title="What we create", what_intro="Several series and channels, each with its own audience. All stories and characters are original and owned by Ariop.",
         what=[("Puddle Meadow (under 7)", "Our 3D animated series for young children, with Pip and friends."),
-              ("Adventures for 7+", "A blocky-style animated adventure series for older kids, coming soon."),
-              ("Bible stories", "Animated Bible story films for parents and children to watch together, coming soon."),
+              ("Nexus Drifters (13+)", "A blocky-style animated adventure series for teens. The Chapter One trailer is on YouTube now."),
+              ("Light to Keep", "Animated Bible stories for adults, each meeting a real worry with a little light. Coming soon."),
               ("Short animated dramas", "Short stories and animated drama for online audiences, in development."),
               ("Books and publishing", "Children’s books, ebooks and colouring books."),
               ("YouTube channels", "A separate channel for each series, so every audience finds the right content.")],
@@ -313,8 +313,7 @@ CLIPS = {
 }
 
 # Each page gets its own scene in the "From Ariop Studios" band.
-BAND_CLIP = {"home": "dance", "about": "rainbow", "data-ai": "search", "labs": "idea", "digital": "ladybird",
-             "store": "booty-boat", "contact": "together", "privacy": "meadow"}
+BAND_CLIP = {"home": "dance"}
 
 
 def clip(name, cls="pic"):
@@ -406,7 +405,7 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
             body = zone + body[:end] + '\n</div>\n<!--band-->' + body[end:]
         else:  # more content shares the wrap (privacy page): close it after the hero and reopen
             body = zone + body[:hero_end] + '\n  </div>\n</div>\n  <div class="wrap">' + body[hero_end:]
-    band = studios_band(current) if current in BAND_CLIP and current != "home" else ""
+    band = ""  # the Studios band shows on the home page only (Bea, 31 Dec 2026)
     body = body.replace("<!--band-->", band) if "<!--band-->" in body else body + "\n" + band
     full_title = title if (raw_title or title.startswith("Ariop Group")) else f"{title} · Ariop Group"
     html = f'''<!doctype html>
