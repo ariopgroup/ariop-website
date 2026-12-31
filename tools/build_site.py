@@ -242,6 +242,36 @@ def meadow_section():
 '''
 
 
+# Nexus Drifters (teens 13+) and Light to Keep (adults) clips, cut from their finished trailer and promo by Studios (31 Dec 2026).
+# Light to Keep's file is only added when SHOW_LTK is True: its promo goes public Fri 1 Jan 2027, 6 pm.
+SHOW_LTK = False
+
+
+def other_series_section():
+    items = [("nexus-drifters-trailer", "Nexus Drifters, for teens 13+: Rov looks out over the floating islands",
+              "Nexus Drifters (13+)", "Rov and the owl looking over the floating islands, from the Chapter One trailer.")]
+    if SHOW_LTK:
+        items.append(("light-to-keep-promo", "Light to Keep, for adults: a family watches the sunrise",
+                      "Light to Keep (adults)", "A real worry meets a Bible story. From the series promo."))
+    cards = "\n".join(
+        f'        <figure class="reel"><video class="pic" data-clip muted loop playsinline preload="none" poster="/assets/clips/{f}.jpg" '
+        f'width="960" height="540" aria-label="{escape(a)}"><source src="/assets/clips/{f}.mp4" type="video/mp4"></video>'
+        f'<figcaption>{escape(t)}</figcaption><p>{escape(d)}</p></figure>' for f, a, t, d in items)
+    return f'''  <section class="meadow" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="more-title">More from <em>Ariop Studios</em></h2>
+        <p>Series for older audiences, each on its own channel. Animation made with AI.</p>
+      </div>
+      <div class="reels">
+{cards}
+      </div>
+    </div>
+  </section>
+
+'''
+
+
 NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
 
 
@@ -738,7 +768,7 @@ def build_division(d):
     </div>
   </div>
 
-{products_section() if d["slug"] == "digital" else ""}{meadow_section() if d["slug"] == "studios" else ""}  <section class="paper" id="services" aria-labelledby="what-title">
+{products_section() if d["slug"] == "digital" else ""}{meadow_section() + other_series_section() if d["slug"] == "studios" else ""}  <section class="paper" id="services" aria-labelledby="what-title">
     <div class="wrap">
       <div class="head">
         <h2 id="what-title">{escape(d["what_title"])}</h2>
