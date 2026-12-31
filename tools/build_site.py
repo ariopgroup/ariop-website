@@ -296,7 +296,7 @@ def _series_block(sid, title_html, intro, reels):
 def other_series_section():
     out = _series_block("nexus", "Meet <em>Nexus Drifters</em>",
         "Short scenes from the Chapter One trailer of our animated adventure series for teens 13+. Animation made with AI.",
-        [_reel("nexus-drifters-trailer", "Rov and Compass, his owl, looking over the floating islands", "Rov and Compass, his owl"),
+        [_reel("nexus-drifters-trailer", "Rov and Compass, her owl, looking over the floating islands", "Rov and Compass, her owl"),
          _reel("nexus-drifters-kez", "Kez and Bolt, his robot, in the workshop", "Kez and Bolt, his robot"),
          _reel("nexus-drifters-zip", "Zip and Squeak, his round companion, at the arena", "Zip and Squeak at the arena")])
     if SHOW_LTK:
