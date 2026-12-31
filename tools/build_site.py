@@ -247,29 +247,38 @@ def meadow_section():
 SHOW_LTK = False
 
 
-def other_series_section():
-    items = [("nexus-drifters-trailer", "Nexus Drifters, for teens 13+: Rov looks out over the floating islands",
-              "Nexus Drifters (13+)", "Rov and the owl looking over the floating islands, from the Chapter One trailer.")]
-    if SHOW_LTK:
-        items.append(("light-to-keep-promo", "Light to Keep, for adults: a family watches the sunrise",
-                      "Light to Keep (adults)", "A real worry meets a Bible story. From the series promo."))
-    cards = "\n".join(
-        f'        <figure class="reel"><video class="pic" data-clip muted loop playsinline preload="none" poster="/assets/clips/{f}.jpg" '
-        f'width="960" height="540" aria-label="{escape(a)}"><source src="/assets/clips/{f}.mp4" type="video/mp4"></video>'
-        f'<figcaption>{escape(t)}</figcaption><p>{escape(d)}</p></figure>' for f, a, t, d in items)
-    return f'''  <section class="meadow" aria-labelledby="more-title">
+def _reel(f, alt, title):
+    return (f'        <figure class="reel"><video class="pic" data-clip muted loop playsinline preload="none" poster="/assets/clips/{f}.jpg" '
+            f'width="960" height="540" aria-label="{escape(alt)}"><source src="/assets/clips/{f}.mp4" type="video/mp4"></video>'
+            f'<figcaption>{escape(title)}</figcaption></figure>')
+
+
+def _series_block(sid, title_html, intro, reels):
+    return f'''  <section class="meadow" aria-labelledby="{sid}-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="more-title">More from <em>Ariop Studios</em></h2>
-        <p>Series for older audiences, each on its own channel. Animation made with AI.</p>
+        <h2 id="{sid}-title">{title_html}</h2>
+        <p>{intro}</p>
       </div>
       <div class="reels">
-{cards}
+{chr(10).join(reels)}
       </div>
     </div>
   </section>
 
 '''
+
+
+def other_series_section():
+    out = _series_block("nexus", "Meet <em>Nexus Drifters</em>",
+        "Short scenes from the Chapter One trailer of our animated adventure series for teens 13+. Animation made with AI.",
+        [_reel("nexus-drifters-trailer", "Rov and the owl looking over the floating islands", "Rov and the owl on the floating islands"),
+         _reel("nexus-drifters-kez", "Kez and his robot", "Kez and his robot"),
+         _reel("nexus-drifters-zip", "Zip at the arena with his companion", "Zip, at the arena with his companion")])
+    if SHOW_LTK:
+        out += _series_block("ltk", "<em>Light to Keep</em>", "Animated Bible stories for adults, each meeting a real worry with a little light. Animation made with AI.",
+            [_reel("light-to-keep-promo", "A family watches the sunrise", "A real worry meets a Bible story")])
+    return out
 
 
 NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}

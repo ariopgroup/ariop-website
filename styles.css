@@ -494,8 +494,6 @@ video.pic{display:block;background:var(--tint-2)}
 .reel{margin:0}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);background:var(--tint-2)}
 .reel figcaption{font-weight:700;margin-top:14px}
-.reel p{margin:4px 0 0;color:var(--muted,inherit);font-size:.95rem}
-.reels:has(.reel:only-child){grid-template-columns:minmax(0,480px)}
 @media (max-width:980px){.reels{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.reels{grid-template-columns:1fr}}
 .studio-band .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
