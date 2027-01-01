@@ -268,7 +268,7 @@ def meadow_section():
 
 # Nexus Drifters (teens 13+) and Light to Keep (adults) clips, cut from their finished trailer and promo by Studios (31 Dec 2026).
 # Light to Keep's file is only added when SHOW_LTK is True: its promo goes public Fri 1 Jan 2027, 6 pm.
-SHOW_LTK = False
+SHOW_LTK = True
 
 
 def _reel(f, alt, title):
