@@ -35,12 +35,12 @@ DIVISIONS = [
               ("Architecture and governance", "Data models, quality checks and governance that keep your numbers trustworthy."),
               ("Strategy and training", "Data strategy, roadmaps and training so your team can carry the work forward.")],
         ways_title="Ways to work with us",
-        ways=[("Data Clinic", "A focused one-hour session to unblock a report, a model or a question."),
+        ways=[("Data Clinic", "A focused session to unblock a report, a model or a question."),
               ("Data Health Check", "A short review of your data, reporting and tools, with a prioritised plan."),
-              ("Power BI Dashboard", "A dashboard designed, built and handed over in a few days."),
+              ("Power BI Dashboard", "A dashboard designed, built and handed over."),
               ("Automated Reporting", "Your recurring reports, automated end to end."),
-              ("Data Partner", "Ongoing specialist support on a fixed-term contract of 3 to 12 months.")],
-        ways_note="Every engagement has a fixed scope agreed in writing before work starts. Ask us for a quote.",
+              ("Data Partner", "Ongoing specialist support on a fixed-term contract.")],
+        ways_note="Every engagement has a scope agreed in writing before work starts. Book a call and we will talk it through.",
     ),
     dict(
         slug="labs", name="Ariop Labs", short="Labs", logo="ariop-labs.svg",
@@ -307,6 +307,9 @@ def other_series_section():
 
 NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
 
+
+# Set to the booking page link (e.g. Google Calendar appointment schedule) to send every Data & AI call button there.
+DATA_AI_BOOKING_URL = ""
 
 def mailto(email, subject):
     return f"mailto:{email}?subject={escape(subject.replace(' ', '%20').replace('&', '%26'))}"
@@ -855,7 +858,7 @@ def icon(name):
 
 
 def build_data_ai(d):
-    call = mailto(d["email"], "Free 20-minute call")
+    call = DATA_AI_BOOKING_URL or mailto(d["email"], "Free 20-minute call")
     services = [
         ("Analytics and BI", "Power BI dashboards and reports for finance, fundraising, sales, HR and operations."),
         ("Data engineering", "Pipelines, warehouses and Microsoft Fabric, built in SQL and documented."),
@@ -871,38 +874,35 @@ def build_data_ai(d):
     ]
     steps = [
         ("A free 20-minute call", "You don’t need to share any data."),
-        ("A written proposal", "With a fixed price, within 3 working days."),
+        ("A written proposal", "Setting out scope and cost, after the call."),
         ("Delivery in agreed stages", "With a short check-in each week."),
         ("Handover with documentation", "So you own and understand what we built."),
     ]
     stats = [("20", " min", "Free first call, no data needed"),
-             ("3", " days", "To a written proposal with a fixed price (working days)"),
              ("Global", "", "Worldwide, with a focus on the UK, the US and Canada")]
     plans = [
-        ("Data Clinic", "£95 / $150 / C$195", "1 hour", "One hour on one data question.",
-         ["A live session on a report, a model or a question", "Practical next steps you can act on"], "Book a Data Clinic"),
-        ("Data Health Check", "from £900 / $1,400 / C$1,800", "Typically 2 days", "A short review of your data, reporting and tools.",
-         ["Review of your data, reports and tools", "A prioritised plan for what to fix first"], "Get a quote"),
-        ("Power BI Dashboard", "from £1,350 / $2,100 / C$2,700", "Typically 3 days", "A dashboard designed, built and handed over in a few days.",
-         ["Designed around the questions you ask", "Built in Power BI and handed over", "Documentation included"], "Get a quote"),
-        ("Automated Reporting", "from £2,200 / $3,200 / C$4,000", "Typically 4 days", "Your recurring reports, automated end to end.",
-         ["Manual spreadsheets replaced", "Reports that refresh themselves", "Handover with documentation"], "Get a quote"),
+        ("Data Clinic", "", "", "A focused session on one data question.",
+         ["A live session on a report, a model or a question", "Practical next steps you can act on"], "Book a call"),
+        ("Data Health Check", "", "", "A short review of your data, reporting and tools.",
+         ["Review of your data, reports and tools", "A prioritised plan for what to fix first"], "Book a call"),
+        ("Power BI Dashboard", "", "", "A dashboard designed, built and handed over.",
+         ["Designed around the questions you ask", "Built in Power BI and handed over", "Documentation included"], "Book a call"),
+        ("Automated Reporting", "", "", "Your recurring reports, automated end to end.",
+         ["Manual spreadsheets replaced", "Reports that refresh themselves", "Handover with documentation"], "Book a call"),
     ]
     faqs = [
         ("Should I start with the free call or the Data Clinic?",
-         "Start with the free 20-minute call if you want to talk through a project and get a quote. Book the Data Clinic if you have one specific question and want an hour of hands-on help."),
+         "Start with the free 20-minute call to talk through a project. If you have one specific question, ask for a Data Clinic on the call and we will set it up."),
         ("Do I need to share any data on the first call?",
          "No. The first call is a conversation about what you want to improve and whether we are the right fit."),
         ("How are prices set?",
-         "Every job has a fixed scope and a fixed price, agreed in writing before work starts. The prices on this page are starting prices; your written proposal gives the exact figure."),
-        ("How quickly will I get a proposal?",
-         "Within 3 working days of the call."),
+         "Every job has a scope agreed in writing before work starts. We go through scope, timing and cost with you on a call, and the written proposal confirms them."),
         ("Do you work with organisations outside the UK?",
-         "Yes. We work remotely with organisations anywhere in the world. Our main focus is the UK, the US and Canada, and we quote in pounds, US dollars or Canadian dollars."),
+         "Yes. We work remotely with organisations anywhere in the world. Our main focus is the UK, the US and Canada,."),
         ("Can you work alongside our own team?",
          "Yes. Strategy and training is one of our services, and every project ends with a handover and documentation so your team can carry the work forward."),
         ("What about larger projects?",
-         "Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract of 3, 6 or 12 months. Both are quoted after a call."),
+         "Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract. Both are discussed on a call."),
     ]
 
     svc = "\n".join(f'          <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in services)
@@ -911,14 +911,12 @@ def build_data_ai(d):
     sts = "\n".join(f'      <div><b>' + (f'<span data-count="{n}">{n}</span>' if n.isdigit() else n) + f'{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
 
     def plan(p, featured):
-        name, price, time, desc, items, btn = p
-        pr = '&nbsp;/ '.join(f'<span>{escape(v)}</span>' for v in price.split(' / '))
+        name, _price, _time, desc, items, btn = p
         lis = "".join(f'<li>{escape(x)}</li>' for x in items)
         return (f'        <div class="plan{" featured" if featured else ""}">\n'
                 f'          <div class="plan-head"><h3>{escape(name)}</h3></div>\n'
-                f'          <div class="plan-body"><p class="price">{pr}</p><p class="time">{escape(time)}</p>'
-                f'<p>{escape(desc)}</p><ul class="checks">{lis}</ul></div>\n'
-                f'          <a class="btn" href="{mailto(d["email"], name)}">{escape(btn)}</a>\n'
+                f'          <div class="plan-body"><p>{escape(desc)}</p><ul class="checks">{lis}</ul></div>\n'
+                f'          <a class="btn" href="{DATA_AI_BOOKING_URL or mailto(d["email"], name)}">{escape(btn)}</a>\n'
                 f'        </div>')
     pls = "\n".join(plan(p, i == len(plans) - 1) for i, p in enumerate(plans))
     faq = "\n".join(f'        <details{" open" if i == 0 else ""}><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
@@ -936,15 +934,15 @@ def build_data_ai(d):
         <img class="brandmark" src="/assets/ariop-data-ai-on-dark.svg" alt="{escape(d["name"])}" width="{logo_w(d, 36)}" height="36">
         <h1>Data and AI services for <em>every kind of business.</em></h1>
         <span class="rule" aria-hidden="true"></span>
-        <p class="lead">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
+        <p class="lead">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Scope agreed in writing before we start.</p>
         <span class="status">{escape(d["launch"])}</span>
       </div>
       <div class="dai-card">
         <p class="eyebrow">Free 20-minute call</p>
         <h2>Talk through your data</h2>
-        <p>Tell us what you want to improve. You don’t need to share any data, and you get a written proposal with a fixed price within 3 working days.</p>
+        <p>Tell us what you want to improve. You don’t need to share any data, and afterwards you get a written proposal.</p>
         <a class="btn" href="{call}">Book a free call</a>
-        <a class="link" href="#prices">See prices</a>
+        <a class="link" href="#prices">See how we work</a>
       </div>
     </div>
   </div>
@@ -993,7 +991,7 @@ def build_data_ai(d):
     <div class="wrap">
       <div class="center-head">
         <h2 id="how-title">Four steps from first call to <em>handover.</em></h2>
-        <p>Simple, clear steps, with a fixed price agreed before we start.</p>
+        <p>Simple, clear steps, with the scope agreed before we start.</p>
       </div>
       <ol class="dai-steps">
 {stp}
@@ -1011,13 +1009,13 @@ def build_data_ai(d):
     <div class="wrap">
       <div class="center-head">
         <h2 id="start-title">Choose the support that fits your <em>next step.</em></h2>
-        <p>Short jobs are fixed-price projects of 1 hour to 7 days, agreed in writing before we start.</p>
+        <p>Every job starts with a call, and the scope is agreed in writing before we start.</p>
       </div>
       <div class="dai-unsure"><p>Not sure where to start? Talk it through on a free 20-minute call.</p><a class="btn" href="{call}">Book a free call</a></div>
       <div class="plans">
 {pls}
       </div>
-      <p class="dai-note">Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract of 3, 6 or 12 months. Both are quoted after a call.</p>
+      <p class="dai-note">Larger work, such as a data platform, is delivered in phases you can stop after, or as a Data Partner contract. Both are discussed on a call.</p>
     </div>
   </section>
 
@@ -1054,7 +1052,7 @@ def build_data_ai(d):
     </div>
   </section>"""
     page("/data-ai/", "Ariop Data & AI | Power BI, data engineering and AI services",
-         "Data and AI services for every kind of business, charities included: Power BI dashboards, data engineering, data quality and AI automation. Fixed scope, fixed price.",
+         "Data and AI services for every kind of business, charities included: Power BI dashboards, data engineering, data quality and AI automation. Scope agreed before we start.",
          d["slug"], body, raw_title=True)
 
 
