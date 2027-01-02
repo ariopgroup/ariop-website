@@ -909,7 +909,13 @@ def build_data_ai(d):
         "problem-plan": "A compass on a paper map with several routes leading away, surrounded by cards showing a database, a chip, a chart and a target",
     }
     pain = "\n".join(f'        <div class="card has-pic"><img class="pic" src="/assets/img/{i}.jpg" alt="{pain_alt[i]}" width="720" height="480" loading="lazy" decoding="async"><h3>{escape(t)}</h3><p>{escape(x)}</p></div>' for i, t, x in pains)
-    stp = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
+    step_pics = [
+        ("step-call", "A phone showing an incoming call, with a headset, a clock and a notebook on a desk"),
+        ("step-proposal", "An open purple folder with a written proposal and a checklist with the first box ticked"),
+        ("step-delivery", "Three upright cards in a row, two already ticked, beside a desk calendar"),
+        ("step-handover", "A purple binder and a stack of bound documents with a coral tick on the top one"),
+    ]
+    stp = "\n".join(f'        <li><img class="step-pic" src="/assets/img/{n}.jpg" alt="{al}" width="600" height="400" loading="lazy" decoding="async"><b>{escape(a)}</b><span>{escape(b)}</span></li>' for (a, b), (n, al) in zip(steps, step_pics))
     sts = "\n".join(f'      <div><b>' + (f'<span data-count="{n}">{n}</span>' if n.isdigit() else n) + f'{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
 
     def plan(p, featured):
