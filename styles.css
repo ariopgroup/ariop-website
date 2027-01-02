@@ -400,6 +400,8 @@ footer .base{border-top:1px solid rgba(201,203,239,.2);margin-top:48px;padding-t
 .ico{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--coral);color:#FF9A85;margin-bottom:20px}
 .dai-steps{list-style:none;margin:0;padding:0 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #F3B5A6;border-radius:16px;counter-reset:step;margin-top:28px}
 .dai-steps li{counter-increment:step;position:relative;text-align:center;padding:46px 24px 30px}
+.dai-steps li{padding-top:36px}
+.dai-steps .step-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:22px}
 .dai-steps li + li{border-left:1px solid var(--line)}
 .dai-steps li::before{content:"0" counter(step);position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:#fff;border:1.5px solid var(--coral);color:var(--coral-text);font-weight:700;display:flex;align-items:center;justify-content:center}
 .dai-steps b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-text);margin-bottom:8px}
