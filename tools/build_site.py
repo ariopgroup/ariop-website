@@ -5,10 +5,13 @@ Run from the repository root:  python3 tools/build_site.py
 It rewrites index.html, 404.html, about/, contact/, privacy/, the five
 division folders and sitemap.xml. Shared styles live in styles.css.
 """
+import hashlib
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Version on the stylesheet link, so browsers fetch new styles together with new pages.
+CSS_V = hashlib.sha1((ROOT / "styles.css").read_bytes()).hexdigest()[:8]
 SITE = "https://ariop.co.uk"
 UPDATED = "2026-11-29"
 LINKEDIN = "https://www.linkedin.com/company/ariopgroup"
@@ -494,7 +497,7 @@ def page(path, title, description, current, body, og_title=None, raw_title=False
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v={CSS_V}">
 </head>
 <body>
 {header(current)}
