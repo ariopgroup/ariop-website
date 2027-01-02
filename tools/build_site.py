@@ -1099,13 +1099,14 @@ def build_privacy():
     <div class="page-hero">
       <p class="eyebrow">Privacy notice</p>
       <h1>How we handle <em>your information</em></h1>
-      <p class="lead">Last updated: 29 November 2026.</p>
+      <p class="lead">Last updated: 2 January 2027.</p>
     </div>
     <div class="legal" style="padding-bottom:100px">
       <h2>Who we are</h2>
       <p>Ariop Group Limited (company number 17598005, registered office 71-75 Shelton Street, Covent Garden, London WC2H 9JQ) is the data controller for personal information you send us through this website or by email. This notice covers all Ariop divisions: Data &amp; AI, Labs, Digital, Studios and Store.</p>
       <h2>What we collect</h2>
-      <p>This website does not use cookies, analytics, third-party fonts or contact forms. If you email us, we receive your name, email address and anything you choose to include.</p>
+      <p>This website does not use cookies, analytics, third-party fonts or contact forms of its own. If you email us, we receive your name, email address and anything you choose to include.</p>
+      <p>If you book a call, you are taken to a booking page run by Google Calendar, which asks for your name, your email address and what you would like to talk about. Google handles that information under its own privacy policy, and we use it only to arrange and hold the call. You can also email us instead.</p>
       <h2>Why we use it</h2>
       <p>To reply to your enquiry and, if you become a customer, to provide our products and services. Our lawful basis is legitimate interests or the performance of a contract.</p>
       <h2>Who we share it with</h2>
