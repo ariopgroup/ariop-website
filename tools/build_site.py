@@ -19,7 +19,7 @@ DIVISIONS = [
         menu="Intelligence and consulting", band="Services",
         line="Intelligence that drives decisions.",
         summary="Power BI dashboards, data engineering, data quality and AI for businesses and organisations of every kind.",
-        launch="Launching 19 December 2026", email="data@ariop.co.uk",
+        email="data@ariop.co.uk",
         h1="Intelligence that <em>drives decisions.</em>",
         lead="Ariop Data & AI helps organisations turn their data into clear reporting, better decisions and practical automation, from a one-hour clinic to a longer data partnership.",
         cta=("Book a consultation", "Ariop Data & AI consultation"), cta2=("See our services", "#services"),
@@ -47,14 +47,14 @@ DIVISIONS = [
         menu="Software and innovation", band="Software",
         line="Technology that solves problems.",
         summary="SaaS products, AI-powered tools and workflow automation that save people time.",
-        launch="First product launching 19 December 2026", email="labs@ariop.co.uk",
+        email="labs@ariop.co.uk",
         h1="Technology that <em>solves problems.</em>",
         lead="Ariop Labs builds software products, AI-powered tools and automations that make everyday work simpler for businesses, organisations and professionals everywhere.",
-        cta=("Join early access", "Ariop Labs early access"), cta2=("What we build", "#services"),
+        cta=("Get updates", "Ariop Labs updates"), cta2=("What we build", "#services"),
         panel_title="At a glance",
         panel=[("Who it is for", "Businesses, organisations and professionals of every kind"),
                ("What we make", "Subscription software and AI tools"),
-               ("First product", "A reporting tool, in pilot for December 2026")],
+               ("First product", "A reporting tool, in development")],
         what_title="What we build", what_intro="Products that start from real problems we see in the work of the wider group.",
         what=[("SaaS products", "Subscription software for business and productivity tasks."),
               ("AI-powered tools", "Practical AI that handles repetitive work, safely and transparently."),
@@ -65,8 +65,8 @@ DIVISIONS = [
         ways_title="How our products come to life",
         ways=[("Spot the problem", "Many ideas start as repeat requests from Data & AI clients or Digital customers."),
               ("Build and test", "We build a focused first version and test it with early users."),
-              ("Launch and improve", "Products launch on subscription and improve with feedback.")],
-        ways_note="Want to try our first product before it launches? Join the early access list.",
+              ("Release and improve", "Products are offered on subscription and improve with feedback.")],
+        ways_note="Want to hear about our first product? Email us and we will keep you updated.",
         steps=True,
     ),
     dict(
@@ -74,10 +74,10 @@ DIVISIONS = [
         menu="Digital products", band="Products",
         line="Products for everyday life.",
         summary="Templates, planners, printables and digital downloads for work, home and learning.",
-        launch="Launching 19 December 2026", email="digital@ariop.co.uk",
+        email="digital@ariop.co.uk",
         h1="Products for <em>everyday life.</em>",
         lead="Ariop Digital creates well-designed templates, planners, printables and guides that help people organise their work, home and learning.",
-        cta=("Get launch updates", "Ariop Digital launch updates"), cta2=("Shop the products", "#shop"),
+        cta=("Get updates", "Ariop Digital updates"), cta2=("Shop the products", "#shop"),
         panel_title="At a glance",
         panel=[("Who it is for", "Individuals, professionals, small businesses and educators"),
                ("Formats", "Instant downloads in A4 and US Letter"),
@@ -99,7 +99,7 @@ DIVISIONS = [
         menu="Media and entertainment", band="Media",
         line="Stories that inspire.",
         summary="Animated series and films for different ages, from young children to adults, plus books and YouTube channels.",
-        launch="Launching 18 December 2026", email="studios@ariop.co.uk",
+        email="studios@ariop.co.uk",
         h1="Stories that <em>inspire.</em>",
         lead="Ariop Studios is an animation studio with several series and channels, each made for its own audience: young children, teens and adults. We tell original stories through animation, books and online video.",
         cta=("Partnerships and licensing", "Ariop Studios partnerships"), cta2=("What we create", "#services"),
@@ -107,7 +107,7 @@ DIVISIONS = [
         panel=[("Who it is for", "Young children, teens and adults"),
                ("First series", "Puddle Meadow, a 3D animated series for under-7s"),
                ("Coming next", "Nexus Drifters, an adventure series for teens, and Light to Keep Bible stories for adults"),
-               ("Where to watch and read", "YouTube and Amazon, from launch")],
+               ("Where to watch and read", "YouTube and Amazon")],
         what_title="What we create", what_intro="Several series and channels, each with its own audience. All stories and characters are original and owned by Ariop.",
         what=[("Puddle Meadow (under 7)", "Our 3D animated series for young children, with Pip and friends."),
               ("Nexus Drifters (13+)", "A blocky-style animated adventure series for teens. The Chapter One trailer is on YouTube now."),
@@ -126,10 +126,10 @@ DIVISIONS = [
         menu="Retail and ecommerce", band="Ecommerce",
         line="Products designed for living.",
         summary="Home organisation and lifestyle products, sold through leading online marketplaces.",
-        launch="Launching 18 December 2026", email="store@ariop.co.uk",
+        email="store@ariop.co.uk",
         h1="Products designed <em>for living.</em>",
         lead="Ariop Store brings practical, good-looking products for the home and office to customers through leading online marketplaces, starting in the UK.",
-        cta=("Get launch updates", "Ariop Store launch updates"), cta2=("What we sell", "#services"),
+        cta=("Get updates", "Ariop Store updates"), cta2=("What we sell", "#services"),
         panel_title="At a glance",
         panel=[("First range", "Home organisation"),
                ("Where to buy", "Amazon UK first, then our own store"),
@@ -530,7 +530,7 @@ def callout(title, text, primary, secondary=None):
 def build_home():
     strip = "\n".join(f'        <li><a href="/{d["slug"]}/"><img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30"></a></li>'
                       for d in DIVISIONS)
-    launches = "\n".join(f'          <li>{escape(d["name"])}<span>{escape(d["launch"].replace("First product launching", "Launching").replace("Launching ", "").replace(" 2026", ""))}</span></li>'
+    launches = "\n".join(f'          <li>{escape(d["name"])}</li>'
                          for d in DIVISIONS)
     features = "\n".join(f'''      <div class="feature{" flip" if i % 2 else ""}">
         {media(d)}
@@ -610,7 +610,6 @@ def build_home():
       <div class="center-head">
         <p class="eyebrow">Our businesses</p>
         <h2 id="businesses-title">Five divisions. <em>One shared vision.</em></h2>
-        <p>All five launch in December 2026.</p>
       </div>
       <div class="features">
 {features}
@@ -661,7 +660,6 @@ def cta_band():
     return f'''  <div class="cta-band" id="contact">
     <div class="wrap">
       <div class="inner">
-        <div class="float date" aria-hidden="true"><i>Group launch</i><b>19th</b><span>December 2026</span></div>
         <div class="float icon" aria-hidden="true"><img src="/assets/ariop-icon.svg" alt="" width="76" height="76"></div>
         <p class="eyebrow">Business enquiries, partnerships and customer support</p>
         <h2>Let’s build something <em>meaningful.</em></h2>
@@ -735,7 +733,6 @@ def build_about():
     <div class="wrap">
       <div class="head">
         <h2 id="divs-title">Our <em>businesses</em></h2>
-        <p>All five divisions launch in December 2026.</p>
       </div>
       <div class="grid">
 {cards}
@@ -790,7 +787,6 @@ def build_division(d):
         <h1>{d["h1"]}</h1>
         <p class="lead" style="margin-top:22px">{escape(d["lead"])}</p>
         <div class="btns"><a class="btn" href="{cta_href}">{escape(d["cta"][0])}</a><a class="btn ghost" href="{d["cta2"][1]}">{escape(d["cta2"][0])}</a></div>
-        <span class="status">{escape(d["launch"])}</span>
       </div>
       <div class="hero-side">
         {media(d, caption=True)}
@@ -935,7 +931,6 @@ def build_data_ai(d):
         <h1>Data and AI services for <em>every kind of business.</em></h1>
         <span class="rule" aria-hidden="true"></span>
         <p class="lead">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Scope agreed in writing before we start.</p>
-        <span class="status">{escape(d["launch"])}</span>
       </div>
       <div class="dai-card">
         <p class="eyebrow">Free 20-minute call</p>
