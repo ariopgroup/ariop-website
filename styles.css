@@ -392,6 +392,11 @@ footer .base{border-top:1px solid rgba(201,203,239,.2);margin-top:48px;padding-t
 .dai-dark .center-head p{color:#C9CBEF}
 .dai-dark .card{background:rgba(255,255,255,.05);border-color:rgba(201,203,239,.22)}
 .dai-dark .card p{color:#C9CBEF}
+.card.has-pic{padding:0;overflow:hidden}
+.card.has-pic h3,.card.has-pic p{margin-left:26px;margin-right:26px}
+.card.has-pic h3{margin-top:22px}
+.card.has-pic p{margin-bottom:28px}
+.card .pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .ico{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--coral);color:#FF9A85;margin-bottom:20px}
 .dai-steps{list-style:none;margin:0;padding:0 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #F3B5A6;border-radius:16px;counter-reset:step;margin-top:28px}
 .dai-steps li{counter-increment:step;position:relative;text-align:center;padding:46px 24px 30px}

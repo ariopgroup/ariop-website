@@ -863,10 +863,10 @@ def build_data_ai(d):
         ("Strategy and training", "A clear data roadmap, and live training so your team can carry on without us."),
     ]
     pains = [
-        ("sheet", "Your data is stuck in spreadsheets", "Numbers live in different files and systems, so every report starts with copying and pasting."),
-        ("clock", "Reports take days to build", "Someone rebuilds the same monthly report by hand, and it is out of date by the time it is sent."),
-        ("shield", "Nobody trusts the numbers", "Two reports give two different answers, so meetings are spent checking figures instead of deciding."),
-        ("compass", "There is no clear plan", "You know data and AI could help, but not where to start or what it should cost."),
+        ("problem-spreadsheets", "Your data is stuck in spreadsheets", "Numbers live in different files and systems, so every report starts with copying and pasting."),
+        ("problem-reports", "Reports take days to build", "Someone rebuilds the same monthly report by hand, and it is out of date by the time it is sent."),
+        ("problem-trust", "Nobody trusts the numbers", "Two reports give two different answers, so meetings are spent checking figures instead of deciding."),
+        ("problem-plan", "There is no clear plan", "You know data and AI could help, but not where to start or what it should cost."),
     ]
     steps = [
         ("A free 20-minute call", "You don’t need to share any data."),
@@ -902,7 +902,13 @@ def build_data_ai(d):
     ]
 
     svc = "\n".join(f'          <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in services)
-    pain = "\n".join(f'        <div class="card">{icon(i)}<h3>{escape(t)}</h3><p>{escape(x)}</p></div>' for i, t, x in pains)
+    pain_alt = {
+        "problem-spreadsheets": "A laptop and loose printed spreadsheets spread across a desk beside several folders",
+        "problem-reports": "Tall stacks of printed reports on a desk beside a clock and a half-finished checklist",
+        "problem-trust": "Two tablets side by side, one showing a rising chart and the other a falling chart, with a warning sign between them",
+        "problem-plan": "A compass on a paper map with several routes leading away, surrounded by cards showing a database, a chip, a chart and a target",
+    }
+    pain = "\n".join(f'        <div class="card has-pic"><img class="pic" src="/assets/img/{i}.jpg" alt="{pain_alt[i]}" width="720" height="480" loading="lazy" decoding="async"><h3>{escape(t)}</h3><p>{escape(x)}</p></div>' for i, t, x in pains)
     stp = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
     sts = "\n".join(f'      <div><b>' + (f'<span data-count="{n}">{n}</span>' if n.isdigit() else n) + f'{u}</b><span>{escape(t)}</span></div>' for n, u, t in stats)
 
