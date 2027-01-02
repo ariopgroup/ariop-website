@@ -309,7 +309,7 @@ NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
 
 
 # Set to the booking page link (e.g. Google Calendar appointment schedule) to send every Data & AI call button there.
-DATA_AI_BOOKING_URL = ""
+DATA_AI_BOOKING_URL = "https://calendar.app.google/hnoPTaATjh7PFX6u7"
 
 def mailto(email, subject):
     return f"mailto:{email}?subject={escape(subject.replace(' ', '%20').replace('&', '%26'))}"
